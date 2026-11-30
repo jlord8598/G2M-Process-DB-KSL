@@ -1,0 +1,6 @@
+# Build 27 table usage (new reads only)
+| Table | Used | Procedure / columns |
+|---|---|---|
+| DEV_G2M_AI.STAGING.STG_BEAUMIER_HIERARCHY | yes (new reader) | SPROC_STG_BEAUMIER_BP, _BUDGET, _BUDGET_USALI: LINE_ITEM, DEPARTMENT |
+| DEV_G2M_AI.STAGING.STG_DAVIDSON_DEPARTMENTS | yes (new reader) | SPROC_STG_DAVIDSON_HOTEL_MONTHLY_REPORT, _HOTEL_BUDGET, _FULL_YEAR_PL: DEPARTMENT_CODE, DEPARTMENT_NAME |
+No new CLN source table. Read-only: CLN.XREF.KSL_MASTER_ACCOUNT_HIERARCHY (merge expectation, D-03).

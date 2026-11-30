@@ -153,6 +153,7 @@ begin
                   then 'SOURCE_ROLLUP'
               when cat.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_DAVIDSON_FIN_PL_SUMMARY' and cat.summary_line_kind = 'DETAIL' and cls.h1 = 'Unclassified' and cat.category is not null
                   then 'DUPLICATE_DETAIL'
+              when cls.h1 is null and cat.category is not null then 'NOT_IN_MASTER'  -- N-77
               when cls.h1 = 'Unclassified' and cat.category is null then 'BOTH'
               when cls.h1 = 'Unclassified'                          then 'UNCLASSIFIED_ACCOUNT'
               when cat.category is null                             then 'UNRESOLVED_CATEGORY'

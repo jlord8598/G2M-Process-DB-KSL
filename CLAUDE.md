@@ -123,7 +123,7 @@ lane the build may:
   environment the owner drops them by hand, because promotion never deletes.
 
 It may not delete or update the lane's classification rows (except a re-seed under D-44). The merge stays
-insert-only (the build's own snapshot, except a re-seed under D-44; the master follows D-47): existing keys keep their classification, and only keys new to
+insert-only (the build's own snapshot, except a re-seed under D-44 or an attribute fill under D-53; the master follows D-47): existing keys keep their classification, and only keys new to
 this extract are proposed.
 
 **A rebuild must prove its keys did not move.** The key rule (D-05, D-06,
@@ -598,7 +598,7 @@ Appended in the order shown, after the common block.
 | The three income statement tables | `VALUE_SIGN NUMBER(2,0)`, `VALUE FLOAT` |
 | `SEM_AI_BALANCE_SHEET` | `VALUE_SIGN NUMBER(2,0)`, `VALUE FLOAT` — both null unless someone signs balance sheet accounts. Carried for shape consistency; do not read them as a measure. |
 | `SEM_AI_OPERATING_METRICS` | `METRIC_UNIT VARCHAR`, `AGGREGATION_TYPE VARCHAR` — and **no** `VALUE_SIGN` or `VALUE`. A count has no polarity. The measure is `STAT_VALUE` from the common block, except on a classifier override (§5), where an amount row lands here with `STAT_VALUE` null and its number in `SOURCE_AMOUNT`. |
-| `SEM_AI_UNKNOWN` | `UNKNOWN_REASON VARCHAR` — `UNCLASSIFIED_ACCOUNT`, `SOURCE_ROLLUP`, `PLANNING_INPUT`, `DUPLICATE_DETAIL`, `UNRESOLVED_CATEGORY` or `BOTH` — then `UNRESOLVED_CATEGORY_VALUE VARCHAR`, `METRIC_UNIT VARCHAR`, `AGGREGATION_TYPE VARCHAR`, all nullable. |
+| `SEM_AI_UNKNOWN` | `UNKNOWN_REASON VARCHAR` — `UNCLASSIFIED_ACCOUNT`, `NOT_IN_MASTER`, `SOURCE_ROLLUP`, `PLANNING_INPUT`, `DUPLICATE_DETAIL`, `UNRESOLVED_CATEGORY` or `BOTH` — then `UNRESOLVED_CATEGORY_VALUE VARCHAR`, `METRIC_UNIT VARCHAR`, `AGGREGATION_TYPE VARCHAR`, all nullable. |
 
 **`CATEGORY` and `H1`–`H5` are null only where they genuinely did not resolve.**
 In `SEM_AI_UNKNOWN` that means `CATEGORY` is null on an `UNRESOLVED_CATEGORY` or
@@ -626,6 +626,12 @@ resolved, `H1` unclassified); a row whose category also fails stays `BOTH`.
   forecast or a saved assumption, not a booked amount.
 - `DUPLICATE_DETAIL`: a measured restatement of amounts already booked
   elsewhere in the lane, kept so nothing is lost.
+
+**`NOT_IN_MASTER`: the line's key has no classification row at all** (the
+classification join found nothing, so `H1`-`H5` are null), while its `CATEGORY`
+resolved. It is an account reason (N-77, build 27). A line whose category also
+fails stays `BOTH`. In a complete build it should not occur, since the seeder
+proposes every key; it is the marker if one is missed.
 
 **One exception: a classified row under a source-precedence rule (D-48).**
 Where two source tables of a lane carry the same lines, and the owner has
@@ -969,7 +975,7 @@ Four steps, in order, every run.
    `SEED_SOURCE` says so.
 3. **Merge.** A key not present is inserted with its proposal and
    `REVIEW_STATUS = 'UNREVIEWED'`. A key already present has
-   **`LAST_SEEN_RUN_ID` updated and nothing else touched** (except a re-seed under D-44).
+   **`LAST_SEEN_RUN_ID` updated and nothing else touched** (except a re-seed under D-44, or a D-53 fill of a blank `ASSET_NAME`, `DEPARTMENT_NAME` or `ACCOUNT_DESC`).
 4. **Join and route.** Transformation left-joins on the five-part key, appends
    the classification, applies the sign, routes on `H1`.
 
@@ -1204,12 +1210,12 @@ Every one must return zero. **The object column matters:**
 | b | No null `H1`, no null key part | `XREF_SNAPSHOT` |
 | c | No staged row fails to find a classification | `STAGING` joined to `XREF_SNAPSHOT` |
 | d | No key carries more than one `METRIC_UNIT`, or more than one `AGGREGATION_TYPE` | `XREF_SNAPSHOT` |
-| e | No row in a stream whose `H1` does not route there; in `UNKNOWN`, the only rows with a routed `H1` are those of a D-48 rule, with `UNKNOWN_REASON = 'DUPLICATE_DETAIL'` | the four `H1`-routed `XFRM` streams; `PACING` is exempt, it routes on source |
+| e | No row in a stream whose `H1` does not route there; in `UNKNOWN`, the only rows with a routed `H1` are those of a D-48 rule, with `UNKNOWN_REASON = 'DUPLICATE_DETAIL'`, and those whose category did not resolve, with `UNKNOWN_REASON = 'UNRESOLVED_CATEGORY'` (a good account with no table to land in, §6; e.g. PEREGRINE_RESORTS Budget 4 / Budget 5, build 27) | the four `H1`-routed `XFRM` streams; `PACING` is exempt, it routes on source |
 | f | No row with `H1 = 'Statistic'` and a non-null `VALUE_SIGN` | `XREF_SNAPSHOT` and `XFRM` |
 | g | No row in `SEM_AI_INCOME_STATEMENT_<CAT>` whose `CATEGORY <> '<CAT>'` | `SEMANTIC` |
 | h | No row where `SOURCE_AMOUNT` and `VALUE_SIGN` are **both** non-null and `VALUE` is null or differs beyond `0.005` from the D-50 value (`PRESENTED` SOURCE_AMOUNT x VALUE_SIGN, `DEBIT` -SOURCE_AMOUNT, `PROFIT` SOURCE_AMOUNT); and none where `VALUE` is non-null while `VALUE_SIGN` is null | the income statement `XFRM` streams, which carry `SOURCE_SIGN_CONVENTION`; and `SEMANTIC` for the null-sign half |
 | i | No row with a null `SOURCE_TABLE` | `SEMANTIC` |
-| j | No row where `UNRESOLVED_CATEGORY_VALUE` is null while `UNKNOWN_REASON` is `UNRESOLVED_CATEGORY` or `BOTH`, or non-null otherwise; and none whose `UNKNOWN_REASON` is outside the six values in §4 (`SOURCE_ROLLUP`, `PLANNING_INPUT` and `DUPLICATE_DETAIL` are account reasons, so they count as "otherwise") | `SEM_AI_UNKNOWN` |
+| j | No row where `UNRESOLVED_CATEGORY_VALUE` is null while `UNKNOWN_REASON` is `UNRESOLVED_CATEGORY` or `BOTH`, or non-null otherwise; and none whose `UNKNOWN_REASON` is outside the seven values in §4 (`NOT_IN_MASTER`, `SOURCE_ROLLUP`, `PLANNING_INPUT` and `DUPLICATE_DETAIL` are account reasons, so they count as "otherwise") | `SEM_AI_UNKNOWN` |
 | k | Of rows whose `H2` appears in the standard hierarchy, none whose `P_L_SECTION` or `NORMAL_BALANCE` disagrees with it; and of rows whose `H2` does not, none with either column non-null | `XREF_SNAPSHOT` and `SEMANTIC` |
 | l | No row whose `VALUE_SIGN` disagrees with its `NORMAL_BALANCE`, except a contra line listed in D-13, which carries the opposite sign | `XREF_SNAPSHOT` |
 | m | For each D-48 rule, no entity / account / month / scenario cell counted in the income statement from both competing source tables | `SEMANTIC` (the three income statement tables) |
@@ -1545,7 +1551,7 @@ and then it changes here, for every build after.
 | D-01 | Filtering | Invariant 1. |
 | D-02 | Aggregation | Invariant 2. |
 | D-03 | `CLN.XREF` | Classification never derives from CLN.XREF. The build may read KSL_MASTER_ACCOUNT_HIERARCHY only to report the key-match rate and conflicts with reviewed rows; it never writes. |
-| D-04 | The classifier | `XREF_ACCOUNT_CLASSIFICATION` is the only classifier. Derivation proposes at insert; after insert a row is never re-proposed (except a re-seed under D-44). No runtime precedence exists and none is to be built. |
+| D-04 | The classifier | `XREF_ACCOUNT_CLASSIFICATION` is the only classifier. Derivation proposes at insert; after insert a row is never re-proposed (except a re-seed under D-44; a D-53 attribute fill is not a re-proposal). No runtime precedence exists and none is to be built. |
 | D-05 | Classification grain | Five parts: lane, site, department, `ACCOUNT_KEY`, `RECORD_TYPE`. Unique. No wildcards, no inheritance, no precedence. |
 | D-06 | `ACCOUNT_KEY` | `coalesce(nullif(trim(ACCOUNT_NUMBER),''), nullif(trim(STAT_ACCOUNT),''), nullif(trim(SOURCE_ITEM_ID),''), '~BLANK~')`, built in staging, raw columns carried alongside. `SOURCE_ITEM_ID` is the lane's own line-item identifier, declared at M1, null where the lane has none. The `nullif(trim())` is not optional — without it an empty string becomes the key instead of the sentinel. No lane-specific exception. |
 | D-07 | `RECORD_TYPE` | In the key, normalised in staging. Where a lane does not state it, staging derives it — the one declared exception to staging doing no classification — and records the rule in `RECORD_TYPE_SOURCE`. |
@@ -1555,7 +1561,7 @@ and then it changes here, for every build after.
 | D-11 | The hierarchy | `H2` is Level 1 and `H3` is Level 2 of the standard chart of accounts in §5, fixed across every build. `H4` and `H5` are reserved and seed `UNCLASSIFIED`. The lane's `H2` mapping reaches Level 1 and no further; `H3` seeds `UNCLASSIFIED` unless the source states a sub-category outright. Loose keyword guessing at Level 2 is rejected. |
 | D-12 | `P_L_SECTION` and `NORMAL_BALANCE` | A fixed function of `H2`, never guessed independently and never set per account. Asserted by check 2(k). |
 | D-13 | Polarity | `VALUE_SIGN` follows `NORMAL_BALANCE`: Credit `+1`, Debit `-1`, Mixed null, and null outside the income statement. `SOURCE_AMOUNT` is carried as booked with the source's own signs; `VALUE` is null wherever the sign is. Exception: a contra line approved by the owner for a lane and listed here carries the opposite sign; it keeps its `H2`, `P_L_SECTION` and `NORMAL_BALANCE`. Asserted by check 2(l). **Contra lines:** ALTERRA (build 11): Revenue - Home Owners. |
-| D-14 | The merge | Insert-only (the build's own snapshot, except a re-seed under D-44; the master follows D-47) on classification columns; an existing key has only `LAST_SEEN_RUN_ID` updated. `CREATE TABLE IF NOT EXISTS` precedes it every run. |
+| D-14 | The merge | Insert-only (the build's own snapshot, except a re-seed under D-44; the master follows D-47) on classification columns; an existing key has only `LAST_SEEN_RUN_ID` updated, except a D-53 attribute fill. `CREATE TABLE IF NOT EXISTS` precedes it every run. |
 | D-15 | Persistence | The classification table persists across runs **and across builds**, one set of rows per lane, which keeps the review report stable. A build seeds only its own lanes, and nothing is ever read back into it. |
 | D-16 | Category | A column in transformation. In semantic the income statement splits into three tables by category; balance sheet and operating metrics each carry `CATEGORY` in one table. |
 | D-17 | Scenario | Never flattened, never merged, always verbatim. An unresolved category sends the whole row to `UNKNOWN`. |
@@ -1594,6 +1600,7 @@ and then it changes here, for every build after.
 | D-50 | Source sign convention | Each fact staging table states how its source books money in `SOURCE_SIGN_CONVENTION`, one value per table with its evidence in `SOURCE_SIGN_CONVENTION_SOURCE`, proved at M1 against the source's own totals or structure and approved by the owner: `PRESENTED` (revenue and costs both positive), `DEBIT` (debits positive, credits negative), `PROFIT` (revenue positive, costs negative). Transformation applies it: `PRESENTED` VALUE = SOURCE_AMOUNT x VALUE_SIGN; `DEBIT` VALUE = -SOURCE_AMOUNT; `PROFIT` VALUE = SOURCE_AMOUNT; VALUE is null wherever VALUE_SIGN is null. SOURCE_AMOUNT stays as booked; the classification's VALUE_SIGN is unchanged (D-13), so no classification row changes. Carried on the transformation streams. **Conventions:** HERSHA (build 15): FIN_PL_MONTHLY, FIN_TRIAL_BALANCE DEBIT; OPS_STATS_MONTHLY PRESENTED. BEAUMIER (build 15): FIN_FORECAST_VERSIONS, FIN_BUDGET_MONTHLY PROFIT. HHG (build 15): FIN_FORECAST_VERSIONS PROFIT; FIN_PL_MONTHLY, OPS_ROUNDS_DAILY, FIN_BUDGET_MONTHLY PRESENTED. (Table names as renamed 2026-11-10, build 16.) JW_VENICE, NEWBURY (build 15): every table PRESENTED. HERSHA (build 19): FIN_PL_MONTHLY's BUDGET branch DEBIT, as the table. HHG (build 19): OPS_MEMBERSHIP_MONTHLY PRESENTED (counts signed by movement as stated). JW_VENICE (build 19): FIN_CAPEX PRESENTED. HICV (build 23): FIN_PL_MONTHLY, FIN_GL_MONTHLY PROFIT; Interest On Senior Notes (777805) is booked positive in FIN_PL_MONTHLY against the table's convention and negative in FIN_GL_MONTHLY, reported as booked (N-60). BEAUMIER (build 23): FIN_BUDGET_MONTHLY_USALI PROFIT. KSL_SELECT_SERVICE, PEREGRINE_RESORTS (build 25): LEDGER_BATCHES DEBIT; DAILY_EXTENDED, MONTHLY_EXTENDED, DAILY_LABOR PRESENTED. Set in transformation by `SOURCE_TABLE`, not in staging: the build was transformation-only (owner Q-01) and these lanes' staging states no convention (Q-11). BECKONS (build 26): CLN_BECKONS_INCOME_STATEMENT_ACTUALS PROFIT, except location UNKNOWN (no LODGE_CODE) DEBIT; CLN_BECKONS_INCOME_STATEMENT_BUDGET PROFIT, except ATA, PAT, SAN PRESENTED (per table and entity, proved by sign by section; owner Q-03). HAI_HOSPITALITY (build 26): CLN_HAI_HOSPITALITY_INCOME_STATEMENT PRESENTED. A lane not listed is PRESENTED until its next build or rebuild. |
 | D-51 | Semantic pacing | `SEM_AI_PACING` is the seventh semantic table: the union of every lane's `XFRM_{LANE}_PACING` in marked lane blocks (D-36), one row per pacing row x metric column, built by `SPROC_SEM_AI_PACING`, called last by `SPROC_SEM_AI_MAIN`. Columns: RUN_ID, SOURCE_LANE, SITE, SITE_NAME, SNAPSHOT_DATE, SNAPSHOT_SOURCE, STAY_PERIOD_START, STAY_PERIOD_END, STAY_GRAIN (`DAY`, `MONTH`, `EVENT`), SEGMENT, SEGMENT_SOURCE, BOOKING_STATUS, VANTAGE, METRIC_NAME (the source column, verbatim), METRIC_UNIT, IS_ADDITIVE, VALUE, CURRENCY_CODE (currency and rate metrics only), IS_LATEST_SNAPSHOT, SOURCE_TABLE, SOURCE_LINE_KEY, ATTRIBUTES (OBJECT: every other column of the stream as stored). Each source table unpivots the metric columns it populates, `INCLUDE NULLS`, with k stated per table; an all-null cell of an undeclared column is not emitted, and every non-null value and every undeclared table always is. VALUE is never scaled, signed or recomputed. METRIC_UNIT and IS_ADDITIVE come from a per-lane mapping approved by the owner: rates, ratios and percent changes are not additive. IS_LATEST_SNAPSHOT marks SNAPSHOT_DATE = the maximum per lane, site and source table. A sum over it is valid only within one SNAPSHOT_DATE (or IS_LATEST_SNAPSHOT), one VANTAGE, one CURRENCY_CODE, and IS_ADDITIVE. SOURCE_LINE_KEY is null where the lane has no unique line id. Pacing never feeds the seeder (D-37). Reconciled per lane, source table, metric and snapshot (rows, non-null count, sum) by `reconcile_PACING.sql`, which also fails for **any process lane (one with `SPROC_XFRM_{LANE}_MAIN` in the same database) whose `XFRM_{LANE}_PACING` has rows and `SEM_AI_PACING` has none**, so a new lane's pacing fails loudly until it has a block; any other `XFRM_..._PACING` table is listed as "not a process lane, not checked", with no PASS or FAIL, and is not counted. Build 17: NEWBURY `CLN_NEWBURY_BOSTON_OPS_RATE_SHOPS` stays in transformation only (competitor rates, not pace); KSL_SELECT_SERVICE and PEREGRINE_RESORTS have a null SOURCE_LINE_KEY (N-42). |
 | D-52 | Attribute precedence | Where two landed dictionaries give one attribute different values, the owner names the source, listed here; the other dictionary keeps its value as booked (not repaired) and is never the source downstream. **Rules:** HHG (build 19): `ACQUISITION_DATE` comes from `CLN_HERITAGE_GOLF_REF_PROPERTY_STATUS` (`STG_HHG_CLUB_LIST`, the rounds-file club list); `STG_HHG_ASSET_CODES` keeps the chart-of-accounts value (`CLN_HERITAGE_GOLF_REF_PROPERTIES`). No transformation or semantic table carries it today; the rule binds any future use (N-4, N-46). |
+| D-53 | Attribute fill | The seeder's merge sets `ASSET_NAME`, `DEPARTMENT_NAME` and `ACCOUNT_DESC` on an existing key only where the stored value is null or blank and the source states one; a stored value is never overwritten, and no classification column changes. The value is the one the seeder already proposes for an insert. BEAUMIER: `DEPARTMENT_NAME` = `STG_BEAUMIER_HIERARCHY.DEPARTMENT` on `LINE_ITEM` (`REF_HIERARCHY_PL_LINE`), `SPA` normalised to `Spa`; DAVIDSON: `DEPARTMENT_NAME` = `STG_DAVIDSON_DEPARTMENTS.DEPARTMENT_NAME` on department code; each names its source in `DEPARTMENT_NAME_SOURCE` (build 27). |
 
 ### Questions
 

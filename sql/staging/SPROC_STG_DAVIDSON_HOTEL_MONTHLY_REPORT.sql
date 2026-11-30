@@ -46,6 +46,8 @@ $$
 -- Build 24 (owner Q-01): ALIAS_ACCOUNT_STRING / ALIAS_NATURAL_ACCOUNT, for a
 --   one-segment ACCOUNT only: its REF_ACCOUNTS.ALIAS and that alias's segment 2,
 --   for the seeder. Key, RECORD_TYPE and amounts unchanged.
+-- Build 27 (D-53, Q-02): DEPARTMENT_NAME = STG_DAVIDSON_DEPARTMENTS.DEPARTMENT_NAME on
+-- DEPARTMENT_CODE; DEPARTMENT_NAME_SOURCE names it. DEPARTMENTS is staged first.
 -- ============================================================================
 declare
     v_rows integer;
@@ -184,7 +186,8 @@ begin
         , cln.c_site::varchar                                                   as source_site_code
         , cln.hotel_name::varchar                                               as asset_name
         , cln.c_dept::varchar                                                   as department
-        , null::varchar                                                         as department_name
+        , hd.department_name::varchar as department_name
+        , case when hd.department_name is not null then 'STG_DAVIDSON_DEPARTMENTS.DEPARTMENT_NAME on DEPARTMENT_CODE (build 27 Q-02)' end::varchar as department_name_source
         , cln.account::varchar                                                  as account_number
         , null::varchar                                                         as stat_account
         , cln.c_item::varchar                                                   as source_item_id
@@ -271,6 +274,14 @@ begin
     left join seg_dict s6
         on  s6.seg = 6
         and s6.code = iff(regexp_count(cln.account, '-') = 5, nullif(split_part(cln.account, '-', 6), 'XXXXX'), null)
+    left join (
+        -- department name per code; unique on DEPARTMENT_CODE (build 27 M1)
+        select department_code, min(department_name) as department_name
+        from DEV_G2M_AI.STAGING.STG_DAVIDSON_DEPARTMENTS
+        group by department_code
+        having count(distinct department_name) = 1
+    ) hd
+        on  hd.department_code = cln.c_dept
     where 1=1;
 
     v_rows := (select count(*) from DEV_G2M_AI.STAGING.STG_DAVIDSON_HOTEL_MONTHLY_REPORT);

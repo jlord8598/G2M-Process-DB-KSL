@@ -23,6 +23,8 @@ $$
 -- STG_BEAUMIER_BUDGET; the table comment's "EUR for all" is a conflict (N-58).
 -- The source names no total line: IS_SUBTOTAL false.
 -- No overlap with the 2025-26 budget: no D-48 rule (M1).
+-- Build 27 (D-53): DEPARTMENT_NAME = STG_BEAUMIER_HIERARCHY.DEPARTMENT on LINE_ITEM,
+-- SPA normalised to Spa (Q-03); DEPARTMENT_NAME_SOURCE names it. HIERARCHY is staged first.
 -- ============================================================================
 declare
     v_rows integer;
@@ -39,7 +41,8 @@ begin
                   then 'STG_BEAUMIER_LOCATION_MAP.HOTEL_NAME on HOTEL_CODE; ENTITY_TYPE ' || coalesce(loc.entity_type, '~BLANK~') || ' (build 07 Q-03)'
           end::varchar                                                          as asset_name_source
         , null::varchar                                                         as department
-        , null::varchar                                                         as department_name
+        , (case when upper(hd.department) = 'SPA' then 'Spa' else hd.department end)::varchar as department_name
+        , case when hd.department is not null then 'STG_BEAUMIER_HIERARCHY.DEPARTMENT on LINE_ITEM (REF_HIERARCHY_PL_LINE); SPA normalised to Spa (build 27 Q-03)' end::varchar as department_name_source
         , null::varchar                                                         as account_number
         , null::varchar                                                         as stat_account
         , nullif(trim(src.line_item), '')::varchar                              as source_item_id
@@ -90,6 +93,14 @@ begin
         having count(distinct currency) = 1
     ) cur
         on  cur.hotel_name = loc.hotel_name
+    left join (
+        -- department per line item; the hierarchy is unique on LINE_ITEM (build 27 M1)
+        select line_item, min(department) as department
+        from DEV_G2M_AI.STAGING.STG_BEAUMIER_HIERARCHY
+        group by line_item
+        having count(distinct department) = 1
+    ) hd
+        on  hd.line_item = src.line_item
     where 1=1;
 
     v_rows := (select count(*) from DEV_G2M_AI.STAGING.STG_BEAUMIER_BUDGET_USALI);

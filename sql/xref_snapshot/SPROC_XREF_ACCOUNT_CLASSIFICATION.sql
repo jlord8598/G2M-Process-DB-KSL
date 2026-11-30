@@ -266,6 +266,9 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched and src.reseed_block
                      and (tgt.h1 is distinct from src.h1 or tgt.h2 is distinct from src.h2
                           or tgt.p_l_section is distinct from src.p_l_section
@@ -283,8 +286,14 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -499,6 +508,9 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched and src.reseed_block
                      and (tgt.h1 is distinct from src.h1 or tgt.h2 is distinct from src.h2
                           or tgt.p_l_section is distinct from src.p_l_section
@@ -516,8 +528,14 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -821,6 +839,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1017,8 +1038,14 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1171,6 +1198,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1411,6 +1441,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1585,6 +1618,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1812,6 +1848,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -1981,6 +2020,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2150,6 +2192,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2382,8 +2427,14 @@ begin
             , tgt.aggregation_type = src.aggregation_type
             , tgt.seed_source      = src.seed_source
             , tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2535,6 +2586,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2672,6 +2726,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2829,6 +2886,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -2967,6 +3027,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -3291,6 +3354,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -3477,6 +3543,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc
@@ -3607,6 +3676,9 @@ begin
             and tgt.record_type      = src.k_rtype
         when matched then update set
               tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
         when not matched then insert (
               source_lane, source_site_code, department, account_key, record_type
             , asset_name, department_name, account_number, stat_account, account_desc

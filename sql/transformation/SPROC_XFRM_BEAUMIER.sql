@@ -179,6 +179,7 @@ begin
         , cls.aggregation_type::varchar                        as aggregation_type
         , case
               when cat.d48_loses                                    then 'DUPLICATE_DETAIL'
+              when cls.h1 is null and cat.category is not null then 'NOT_IN_MASTER'  -- N-77
               when cls.h1 = 'Unclassified' and cat.category is null then 'BOTH'
               when cls.h1 = 'Unclassified'                          then 'UNCLASSIFIED_ACCOUNT'
               when cat.category is null                             then 'UNRESOLVED_CATEGORY'

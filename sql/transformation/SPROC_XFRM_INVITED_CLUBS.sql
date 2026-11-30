@@ -128,6 +128,7 @@ begin
         , cls.metric_unit::varchar                             as metric_unit
         , cls.aggregation_type::varchar                        as aggregation_type
         , case
+              when cls.h1 is null and cat.category is not null then 'NOT_IN_MASTER'  -- N-77
               when cls.h1 = 'Unclassified' and cat.category is null then 'BOTH'
               when cls.h1 = 'Unclassified' and (startswith(cat.account_key, 'Ind-Total')
                                                 or cat.account_key in ('Ind-Adjusted Cash EBITDA', 'Ind-Club Operating Profit', 'Adjusted Cash EBITDA'))

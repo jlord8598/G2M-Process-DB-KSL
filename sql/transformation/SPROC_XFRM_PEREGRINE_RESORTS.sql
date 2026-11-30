@@ -235,6 +235,7 @@ begin
         , cls.aggregation_type::varchar                        as aggregation_type
         , case
               when cat.d48_loses_to is not null and cls.h1 <> 'Unclassified' and cat.category is not null then 'DUPLICATE_DETAIL'
+              when cls.h1 is null and cat.category is not null then 'NOT_IN_MASTER'  -- N-77
               when cls.h1 = 'Unclassified' and cat.category is null then 'BOTH'
               when cat.d48_loses_to is not null and cls.h1 = 'Unclassified' and not coalesce(cat.is_subtotal, false) then 'DUPLICATE_DETAIL'
               when cls.h1 = 'Unclassified' and cat.is_subtotal      then 'SOURCE_ROLLUP'
