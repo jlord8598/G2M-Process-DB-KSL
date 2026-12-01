@@ -20,11 +20,15 @@ $$
 -- FORECAST, checked at M5).
 -- Build 22: W_SHERATON_MALDIVES (USD) and THIRD_SPACE (GBP) blocks added;
 -- currencies are owner assumptions (Q-06), not in landed data.
+-- Build 29 (N-83): COPY GRANTS keeps the table's grants across the rebuild. A role
+-- added later to the schema's future grants must also be granted on this existing
+-- table directly: future grants apply only to new objects, and COPY GRANTS keeps
+-- this table's own list.
 -- ============================================================================
 declare
     v_rows integer;
 begin
-    create or replace table DEV_G2M_AI.SEMANTIC.SEM_AI_INCOME_STATEMENT_FORECAST as
+    create or replace table DEV_G2M_AI.SEMANTIC.SEM_AI_INCOME_STATEMENT_FORECAST copy grants as
     -- BEGIN LANE KSL_SELECT_SERVICE
     select
           :P_RUN_ID::varchar          as run_id

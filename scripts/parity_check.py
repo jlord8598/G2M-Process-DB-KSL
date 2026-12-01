@@ -36,6 +36,7 @@ FOLDER_TO_SCHEMA = {
     'xref_snapshot': 'XREF_SNAPSHOT',
     'transformation': 'TRANSFORMATION',
     'semantic': 'SEMANTIC',
+    'util': 'UTIL',
 }
 
 SCHEMA_TO_FOLDER = {v: k for k, v in FOLDER_TO_SCHEMA.items()}

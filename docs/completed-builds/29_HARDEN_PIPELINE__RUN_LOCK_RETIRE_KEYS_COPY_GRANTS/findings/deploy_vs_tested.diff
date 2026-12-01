@@ -1,0 +1,30 @@
+--- sql/util/SPROC_RUN_PIPELINE.sql (tested, DEV_G2M_AI.UTIL)
++++ deploy/CLN_UTIL_SPROC_RUN_PIPELINE.sql (CLN.UTIL)
+@@ -1 +1 @@
+-CREATE OR REPLACE PROCEDURE DEV_G2M_AI.UTIL.SPROC_RUN_PIPELINE(P_DB VARCHAR, P_LANE VARCHAR DEFAULT NULL)
++CREATE OR REPLACE PROCEDURE CLN.UTIL.SPROC_RUN_PIPELINE(P_DB VARCHAR, P_LANE VARCHAR DEFAULT NULL)
+@@ -39,3 +39,3 @@
+-    v_allowed     varchar default ',DEV_G2M_AI,';
+-    v_master      varchar default 'DEV_G2M_AI.UTIL.TEST_MASTER';
+-    v_lock        varchar default 'DEV_G2M_AI.UTIL.PIPELINE_RUN_LOCK';
++    v_allowed     varchar default ',DEV1,DEV2,TEST,PROD,';
++    v_master      varchar default 'CLN.XREF.KSL_MASTER_ACCOUNT_HIERARCHY';
++    v_lock        varchar default 'CLN.UTIL.PIPELINE_RUN_LOCK';
+--- sql/util/SPROC_RETIRE_KEYS.sql (tested, DEV_G2M_AI.UTIL)
++++ deploy/CLN_UTIL_SPROC_RETIRE_KEYS.sql (CLN.UTIL)
+@@ -1 +1 @@
+-CREATE OR REPLACE PROCEDURE DEV_G2M_AI.UTIL.SPROC_RETIRE_KEYS(P_ENV VARCHAR, P_LANE VARCHAR, P_EXPECTED_COUNT NUMBER, P_ALLOW_NO_SUCCESSOR BOOLEAN DEFAULT FALSE)
++CREATE OR REPLACE PROCEDURE CLN.UTIL.SPROC_RETIRE_KEYS(P_ENV VARCHAR, P_LANE VARCHAR, P_EXPECTED_COUNT NUMBER, P_ALLOW_NO_SUCCESSOR BOOLEAN DEFAULT FALSE)
+@@ -36,6 +36,6 @@
+-    v_allowed    varchar default ',DEV1,';
+-    v_master     varchar default 'DEV_G2M_AI.UTIL.TEST_MASTER';
+-    v_history    varchar default 'DEV_G2M_AI.UTIL.TEST_MASTER_HISTORY';
+-    v_env_snap   varchar default 'DEV_G2M_AI.UTIL.TEST_<ENV>_SNAPSHOT';
+-    v_build_snap varchar default 'DEV_G2M_AI.UTIL.TEST_BUILD_SNAPSHOT';
+-    v_tmp        varchar default 'DEV_G2M_AI.UTIL.TMP_RETIRE_KEYS';
++    v_allowed    varchar default ',DEV1,DEV2,TEST,PROD,';
++    v_master     varchar default 'CLN.XREF.KSL_MASTER_ACCOUNT_HIERARCHY';
++    v_history    varchar default 'CLN.XREF.KSL_MASTER_ACCOUNT_HIERARCHY_HISTORY';
++    v_env_snap   varchar default '<ENV>.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION';
++    v_build_snap varchar default 'DEV_G2M_AI.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION';
++    v_tmp        varchar default 'CLN.UTIL.TMP_RETIRE_KEYS';
