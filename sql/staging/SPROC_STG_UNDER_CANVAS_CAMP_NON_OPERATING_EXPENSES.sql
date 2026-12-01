@@ -9,8 +9,13 @@ $$
 -- Builds STAGING.STG_UNDER_CANVAS_CAMP_NON_OPERATING_EXPENSES from
 -- CLN.BOX_INVESTMENT_DATA.CLN_UNDER_CANVAS_FIN_GL_DETAIL_NON_OPEX.
 -- Fact table: non-operating department expenses (A&G, Engineering) (Sage Intacct export, Under Canvas actuals file).
--- Identity form: long, one branch (ACTUAL_AMOUNT). FORECAST_AMOUNT and
--- BUDGET_AMOUNT are null on every row (M1): no branch; carried raw.
+-- Identity form: long, one line per source line. Build 28 (D-44, owner Q-01): the source stacks
+-- three scenarios (Actuals / 2026 Budget / 2026 Forecast), each filling only its own amount column
+-- (M1 a). MEASURE_COLUMN names that column, from SCENARIO by keyword (actual% / %budget% / %forecast%;
+-- null if none, so transformation sends the line to UNKNOWN); the measure is that column. ACTUAL_AMOUNT,
+-- BUDGET_AMOUNT and FORECAST_AMOUNT are all carried raw. SOURCE_LINE_KEY = file name | SOURCE_ROW_NUMBER
+-- (the row number restarts per file, Q-07). ACCOUNT_DESC: en / em dash -> hyphen, whitespace collapsed,
+-- display only; the raw text stays in the raw column (Q-04).
 -- Key (owner, stop 1/2): SITE = leading code of LOCATION; DEPARTMENT = leading
 -- code of DEPARTMENT, or the text where it has none; ACCOUNT_NUMBER = leading
 -- code of ACCOUNT ('NNNN' or 'NNNN-NNN'; a structural split, the text is kept
@@ -64,15 +69,15 @@ begin
         , 'AMOUNT'::varchar                                                  as record_type
         , 'table CLN_UNDER_CANVAS_CAMP_NON_OPERATING_EXPENSES: AMOUNT (stated by the source table)'::varchar as record_type_source
         , null::varchar                                                         as stat_unit_family
-        , cln.account::varchar                                                  as account_desc
+        , nullif(regexp_replace(replace(replace(trim(cln.account), chr(8211), '-'), chr(8212), '-'), '[[:space:]]+', ' '), '')::varchar as account_desc
         , last_day(cln.period_date)::date                                       as period_end
         , cln.scenario::varchar                                                 as scenario
-        , cln.actual_amount::float                                          as source_amount
+        , (case case when lower(trim(cln.scenario)) like 'actual%' then 'ACTUAL' when lower(trim(cln.scenario)) like '%budget%' then 'BUDGET' when lower(trim(cln.scenario)) like '%forecast%' then 'FORECAST' end when 'ACTUAL' then cln.actual_amount when 'BUDGET' then cln.budget_amount when 'FORECAST' then cln.forecast_amount end)::float as source_amount
         , null::float                                          as stat_value
         , false::boolean                                                        as is_subtotal
         , 'GL detail: no subtotal rows (M1)'::varchar                           as subtotal_source
-        , coalesce(to_char(cln.source_row_number), '~BLANK~')::varchar          as source_line_key
-        , 'ACTUAL'::varchar                                                     as measure_column
+        , (coalesce(regexp_substr(cln.source_file_path, '[^/]+$'), '~BLANK~') || '|' || coalesce(to_char(cln.source_row_number), '~BLANK~'))::varchar          as source_line_key
+        , (case when lower(trim(cln.scenario)) like 'actual%' then 'ACTUAL' when lower(trim(cln.scenario)) like '%budget%' then 'BUDGET' when lower(trim(cln.scenario)) like '%forecast%' then 'FORECAST' end)::varchar as measure_column
         -- --------------------------------------------------------------------
         -- raw source columns, verbatim
         -- --------------------------------------------------------------------

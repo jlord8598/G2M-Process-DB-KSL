@@ -1,0 +1,16 @@
+# Build 28 reconciliation
+- **`scripts/reconcile_UNDER_CANVAS.sql`** (new; templated on v_db so it runs in DEV1). For each fact source table and SCENARIO it compares:
+  - ROWS and MEASURE (the scenario's own amount column), CLN = STG = XFRM = SEM;
+  - each raw amount column, CLN = STG.
+  - **75 / 75 PASS, 0 failures** (`reconcile_build28_output.txt`).
+- **Per scenario, measure CLN = SEM:**
+  - FIN_GL_DETAIL_REVENUE: Actuals 62,461 / 58,754,901.46; Budget 2,754 / 61,827,216.94; Forecast 8,708 / 62,205,601.73.
+  - FIN_GL_DETAIL_OPEX: 42,664 / 15,009,484.68; 6,501 / 16,114,834.18; 12,273 / 15,889,396.88.
+  - FIN_GL_DETAIL_NON_OPEX: 30,360 / 13,355,809.36; 6,227 / 15,657,836.92; 14,348 / 15,760,248.56.
+  - OPS_STATS_MONTHLY (STAT_VALUE): 1,521 / 268,955.00; 339 / 278,905.77; 464 / 276,960.24.
+  - FIN_PL_SUMMARY (UNKNOWN, D-48): 205 / 1,135,120,526.47; 100 / 631,622,132.60; 102 / 634,916,435.04.
+- **Independent anchor (M1 c):** PL_SUMMARY Total Sales = GL published revenue + calculated 4100, to the cent, in every scenario-period.
+- `reconcile_PACING.sql`: 1,226 / 1,226 PASS.
+- **Summing caveats:**
+  - the forecast's Jan-Apr equals actuals (4+8); never add FORECAST to ACTUAL;
+  - FIN_PL_SUMMARY Actuals are two YTD snapshots (09-30, 10-31), in UNKNOWN only.

@@ -11,7 +11,13 @@ $$
 -- Fact table: the actuals file's P&L summary, one YTD value per line at
 -- 2026-09-30. Every row loses to the P&L detail under D-48 in transformation
 -- (owner Q-04): UNKNOWN, DUPLICATE_DETAIL.
--- Identity form: long, one branch (ACTUAL_AMOUNT); FORECAST / BUDGET null (M1).
+-- Identity form: long, one line per source line. Build 28 (D-44, owner Q-01): the source stacks
+-- three scenarios (Actuals / 2026 Budget / 2026 Forecast), each filling only its own amount column
+-- (M1 a). MEASURE_COLUMN names that column, from SCENARIO by keyword (actual% / %budget% / %forecast%;
+-- null if none, so transformation sends the line to UNKNOWN); the measure is that column. ACTUAL_AMOUNT,
+-- BUDGET_AMOUNT and FORECAST_AMOUNT are all carried raw. SOURCE_LINE_KEY = file name | SOURCE_ROW_NUMBER
+-- (the row number restarts per file, Q-07). ACCOUNT_DESC: en / em dash -> hyphen, whitespace collapsed,
+-- display only; the raw text stays in the raw column (Q-04).
 -- Key: SITE = ENTITY_NAME; DEPARTMENT = SOURCE_SECTION_LABEL; ACCOUNT_KEY =
 -- LINE_ITEM as SOURCE_ITEM_ID (no account number). RECORD_TYPE derived: the
 -- named statistic and ratio lines -> STATISTIC, else AMOUNT.
@@ -54,15 +60,15 @@ begin
         , cln.c_rtype::varchar                                                  as record_type
         , (case when cln.c_rtype = 'STATISTIC' then 'LINE_ITEM named statistic or ratio: STATISTIC (derived, M1)' else 'LINE_ITEM money line: AMOUNT (derived, M1)' end)::varchar as record_type_source
         , null::varchar                                                         as stat_unit_family
-        , cln.line_item::varchar                                                as account_desc
+        , nullif(regexp_replace(replace(replace(trim(cln.line_item), chr(8211), '-'), chr(8212), '-'), '[[:space:]]+', ' '), '')::varchar as account_desc
         , cln.period_date::date                                                 as period_end
         , cln.scenario::varchar                                                 as scenario
-        , iff(cln.c_rtype = 'STATISTIC', null, cln.actual_amount)::float        as source_amount
-        , iff(cln.c_rtype = 'STATISTIC', cln.actual_amount, null)::float        as stat_value
+        , iff(cln.c_rtype = 'STATISTIC', null, case case when lower(trim(cln.scenario)) like 'actual%' then 'ACTUAL' when lower(trim(cln.scenario)) like '%budget%' then 'BUDGET' when lower(trim(cln.scenario)) like '%forecast%' then 'FORECAST' end when 'ACTUAL' then cln.actual_amount when 'BUDGET' then cln.budget_amount when 'FORECAST' then cln.forecast_amount end)::float        as source_amount
+        , iff(cln.c_rtype = 'STATISTIC', case case when lower(trim(cln.scenario)) like 'actual%' then 'ACTUAL' when lower(trim(cln.scenario)) like '%budget%' then 'BUDGET' when lower(trim(cln.scenario)) like '%forecast%' then 'FORECAST' end when 'ACTUAL' then cln.actual_amount when 'BUDGET' then cln.budget_amount when 'FORECAST' then cln.forecast_amount end, null)::float        as stat_value
         , cln.c_subtotal::boolean                                               as is_subtotal
         , (case when cln.c_subtotal then 'total or chain line, ties to its members (M1 tie test)' else 'not a tested total' end)::varchar as subtotal_source
-        , (coalesce(to_char(cln.line_order), '~BLANK~') || '|' || coalesce(cln.period_type, '~BLANK~'))::varchar as source_line_key
-        , 'ACTUAL'::varchar                                                     as measure_column
+        , (coalesce(regexp_substr(cln.source_file_path, '[^/]+$'), '~BLANK~') || '|' || coalesce(to_char(cln.source_row_number), '~BLANK~'))::varchar          as source_line_key
+        , (case when lower(trim(cln.scenario)) like 'actual%' then 'ACTUAL' when lower(trim(cln.scenario)) like '%budget%' then 'BUDGET' when lower(trim(cln.scenario)) like '%forecast%' then 'FORECAST' end)::varchar as measure_column
         -- --------------------------------------------------------------------
         -- raw source columns, verbatim
         -- --------------------------------------------------------------------
