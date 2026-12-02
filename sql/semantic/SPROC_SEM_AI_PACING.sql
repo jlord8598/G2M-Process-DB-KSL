@@ -41,7 +41,7 @@ $$
 --   KSL_SELECT_SERVICE CUR_PROFITSWORD_KSL_SALES_PACE_EVENTS: AMT, AVG_RATE
 --   KSL_SELECT_SERVICE CUR_PROFITSWORD_KSL_SALES_PACE_ROOMS: AMT_FOOD, AMT_BEV, AMT_RENT, AMT_RSRC, AMT_MISC, AMT_TOTAL
 --   KSL_SELECT_SERVICE CUR_PROFITSWORD_KSL_SALES_PACE_TRANSIENT: AMT_FOOD, AMT_BEV, AMT_RENT, AMT_RSRC, AMT_MISC, AMT_TOTAL
---   NEWBURY CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_FORECAST: RATE_VALUE, AVAILABLE_ROOMS
+--   NEWBURY CLN_NEWBURY_BOSTON_OPS_STATS_DAILY (build 30): one cell per row, the LINE_ITEM measure
 --   NEWBURY CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY: RATE_VALUE
 --   NEWBURY CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY: RATE_VALUE
 --   PEREGRINE_RESORTS CUR_PROFITSWORD_PEREGRINE_SALES_PACE_EVENTS: AMT, AVG_RATE
@@ -598,8 +598,8 @@ begin
             , source_table
             , hotel_id as site
             , hotel_name as site_name
-            , coalesce(report_date, file_report_date) as snapshot_date
-            , iff(report_date is not null, 'REPORT_DATE', 'FILE_REPORT_DATE') as snapshot_source
+            , coalesce(report_date, file_report_date, as_of_date) as snapshot_date
+            , coalesce(iff(report_date is not null, 'REPORT_DATE', null), iff(file_report_date is not null, 'FILE_REPORT_DATE', null), as_of_source) as snapshot_source  -- build 30: OPS_STATS_DAILY as-of SNAPSHOT_DATE
             , stay_date as stay_period_start
             , stay_date as stay_period_end
             , 'DAY' as stay_grain
@@ -609,7 +609,8 @@ begin
             , 'USD' as currency_code
             , source_file_path || '|' || source_row_number as source_line_key
             , coalesce(data_type, scenario) as vantage_src
-            , object_delete(object_construct_keep_null(*), 'RUN_ID', 'RATE_VALUE', 'ROOMS', 'REVENUE', 'AVAILABLE_ROOMS') as attributes
+            , line_item  -- build 30: names the one measure an OPS_STATS_DAILY row carries
+            , object_delete(object_construct_keep_null(*), 'RUN_ID', 'RATE_VALUE', 'ROOMS', 'REVENUE', 'AVAILABLE_ROOMS', 'LINE_ITEM') as attributes  -- build 30: LINE_ITEM is the metric name
             , ROOMS::float as ROOMS
             , REVENUE::float as REVENUE
             , AVAILABLE_ROOMS::float as AVAILABLE_ROOMS
@@ -620,17 +621,16 @@ begin
     where 1=1
       -- keep every cell of a declared (table, column); a cell outside the declared
       -- list only when it holds a value, so no stored value is ever dropped (Q-01)
-      and ((source_table, metric_name) in (
-              ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_FORECAST', 'ROOMS'),
-              ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_FORECAST', 'REVENUE'),
+      and ((source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' and metric_name = upper(line_item))  -- build 30: one cell per row, the measure LINE_ITEM names (k = 1, owner Q-06)
+        or (source_table <> 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' and ((source_table, metric_name) in (
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY', 'ROOMS'),
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY', 'REVENUE'),
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY', 'AVAILABLE_ROOMS'),
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY', 'ROOMS'),
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY', 'REVENUE'),
               ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY', 'AVAILABLE_ROOMS'))
-           or source_table not in ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_FORECAST', 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY', 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY')
-           or value is not null)
+           or source_table not in ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY', 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY')
+           or value is not null)))
     -- END LANE NEWBURY
     union all
     -- BEGIN LANE OUTRIGGER

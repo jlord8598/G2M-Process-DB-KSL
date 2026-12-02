@@ -859,7 +859,7 @@ begin
     elseif (:P_LANE = 'NEWBURY') then
         -- ====================================================================
         -- LANE NEWBURY (build 02)
-        -- Facts: TRIAL_BALANCE, OPERATING_STATS_BGT, OPERATING_STATS_PYACT.
+        -- Facts: TRIAL_BALANCE, OPS_STATS_DAILY (build 30; was OPERATING_STATS_BGT / _PYACT).
         -- STATISTIC (VALUE_TYPE STAT): H1 Statistic first; H2 = the
         --   SUBACCOUNT label as stated, carried as STAT_UNIT_FAMILY (D-38).
         -- Money: section digit = first digit of the 6-digit account, segment
@@ -869,6 +869,11 @@ begin
         --   880430 -> H2 Depreciation & Amortization; 890010 -> Income Taxes. H1 stays
         --   Below the Line (digit, D-46).
         -- BGT / PYACT carry no account: Unclassified (Q-19).
+        -- Build 30 (D-44, owner Q-03): BGT / PYACT replaced by OPS_STATS_DAILY, keyed
+        --   on LINE_ITEM. Both its keys are H1 Statistic, H2 = LINE_ITEM as stated
+        --   (D-38), AGGREGATION_TYPE FLOW (daily). REVENUE keeps RECORD_TYPE AMOUNT
+        --   with METRIC_UNIT currency (the dollar-KPI pattern, B09-D4), so it never
+        --   reaches the income statement; ROOMS is a STATISTIC, unit null.
         -- Build 15 (owner Q-05, N-30): 870215 FF&E Reserve leaves the D&A list:
         --   H1 Allocations & Reserves, H2 UNCLASSIFIED (no section, sign null, so
         --   it carries no VALUE), with a guarded D-44 re-seed of the existing key.
@@ -888,12 +893,7 @@ begin
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_BGT
-                union all
-                select source_lane, source_site_code, department, account_key, record_type
-                     , asset_name, department_name, account_number, stat_account, account_desc
-                     , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_PYACT
+                from DEV_G2M_AI.STAGING.STG_NEWBURY_OPS_STATS_DAILY
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()
@@ -932,6 +932,7 @@ begin
                 select
                       prop.*
                     , case
+                          when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY'  then 'Statistic'
                           when k_rtype = 'STATISTIC'            then 'Statistic'
                           when c_acct is null                   then 'Unclassified'
                           when not acct_ok                      then 'Unclassified'
@@ -944,6 +945,7 @@ begin
                           else 'Unclassified'
                       end as h1
                     , case
+                          when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY'  then k_acct
                           when k_rtype = 'STATISTIC'             then coalesce(nullif(trim(unit_family), ''), 'UNCLASSIFIED')
                           when c_acct is null or not acct_ok     then 'UNCLASSIFIED'
                           when seg2 = '870215'                   then 'UNCLASSIFIED'
@@ -961,6 +963,8 @@ begin
                           else 'UNCLASSIFIED'
                       end as h2
                     , case
+                          when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY'
+                              then 'OPS_STATS_DAILY LINE_ITEM ' || k_acct || ': Statistic, H2 = LINE_ITEM; REVENUE currency, AMOUNT kept (owner Q-03, B09-D4, build 30)'
                           when k_rtype = 'STATISTIC' and nullif(trim(unit_family), '') is not null
                               then 'RECORD_TYPE STATISTIC (VALUE_TYPE STAT); H2 = SUBACCOUNT label as stated'
                           when k_rtype = 'STATISTIC'             then 'RECORD_TYPE STATISTIC; no SUBACCOUNT label'
@@ -1008,8 +1012,8 @@ begin
                       when 'Depreciation & Amortization' then -1
                       when 'Income Taxes'             then -1
                   end::number(2,0) as value_sign
-                , null::varchar as metric_unit
-                , case when h1 = 'Statistic' then 'UNRATIFIED' end as aggregation_type
+                , case when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' and k_acct = 'REVENUE' then 'currency' end::varchar as metric_unit
+                , case when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' then 'FLOW' when h1 = 'Statistic' then 'UNRATIFIED' end as aggregation_type
                 , seed_source
                 , (k_rtype = 'AMOUNT' and acct_ok and seg2 = '870215') as reseed_block
             from cls
@@ -1473,6 +1477,12 @@ begin
         --   Below the Line from LEVEL_2 Non-Operating Income and Expenses (owner
         --   Q-24; a key with any stated PL_SECTION keeps it). OPS_STATS keys are STATISTIC: H2 = the measure,
         --   BUDGET_KEYS STOCK, the other three FLOW (owner Q-14), unit null (D-38).
+        -- Build 30 (D-44 rebuild, owner Q-02): DEPARTMENT is in the key (the hierarchy
+        --   label, staged). A key that gains a department carries the classification
+        --   of its predecessor, the same site / account key / record type under
+        --   ~BLANK~, column for column (owner stop 3); the derivation applies only
+        --   where no predecessor exists. DERIVED_H1 / DERIVED_H2 / CARRIED expose
+        --   the comparison; the merge reads neither.
         -- ====================================================================
         merge into DEV_G2M_AI.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION tgt
         using (
@@ -1579,37 +1589,76 @@ begin
                       end as seed_source
                 from prop
             )
+            , der as (
+                select
+                      k_lane, k_site, k_dept, k_acct, k_rtype
+                    , asset_name, department_name, account_number, stat_account, account_desc
+                    , h1, h2
+                    , 'UNCLASSIFIED' as h3
+                    , 'UNCLASSIFIED' as h4
+                    , 'UNCLASSIFIED' as h5
+                    , case h2
+                          when 'Revenue'                  then 'Gross Profit'
+                          when 'Cost of Goods Sold'       then 'Gross Profit'
+                          when 'Payroll'                  then 'Operating'
+                          when 'Operating Expenses'       then 'Operating'
+                          when 'Other Income / (Expense)' then 'Non-Operating'
+                      end as p_l_section
+                    , case h2
+                          when 'Revenue'                  then 'Credit'
+                          when 'Cost of Goods Sold'       then 'Debit'
+                          when 'Payroll'                  then 'Debit'
+                          when 'Operating Expenses'       then 'Debit'
+                          when 'Other Income / (Expense)' then 'Mixed'
+                      end as normal_balance
+                    , case h2
+                          when 'Revenue'                  then 1
+                          when 'Cost of Goods Sold'       then -1
+                          when 'Payroll'                  then -1
+                          when 'Operating Expenses'       then -1
+                      end::number(2,0) as value_sign
+                    , null::varchar as metric_unit
+                    , case when h1 = 'Statistic' then case when k_acct = 'BUDGET_KEYS' then 'STOCK' when k_acct in ('BUDGET_ROOMS_SOLD', 'BUDGET_ROOMS_AVAILABLE', 'BUDGET_OPENING_DAYS') then 'FLOW' else 'UNRATIFIED' end end as aggregation_type
+                    , seed_source
+                from cls
+            )
+            -- ----------------------------------------------------------------
+            -- build 30 re-key: the ~BLANK~ department predecessor of each key
+            -- ----------------------------------------------------------------
+            , pred as (
+                select source_site_code, account_key, record_type
+                     , h1, h2, h3, h4, h5, p_l_section, normal_balance, value_sign
+                     , metric_unit, aggregation_type, seed_source
+                from DEV_G2M_AI.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION
+                where 1=1
+                  and source_lane = 'BEAUMIER'
+                  and department = '~BLANK~'
+            )
             select
-                  k_lane, k_site, k_dept, k_acct, k_rtype
-                , asset_name, department_name, account_number, stat_account, account_desc
-                , h1, h2
-                , 'UNCLASSIFIED' as h3
-                , 'UNCLASSIFIED' as h4
-                , 'UNCLASSIFIED' as h5
-                , case h2
-                      when 'Revenue'                  then 'Gross Profit'
-                      when 'Cost of Goods Sold'       then 'Gross Profit'
-                      when 'Payroll'                  then 'Operating'
-                      when 'Operating Expenses'       then 'Operating'
-                      when 'Other Income / (Expense)' then 'Non-Operating'
-                  end as p_l_section
-                , case h2
-                      when 'Revenue'                  then 'Credit'
-                      when 'Cost of Goods Sold'       then 'Debit'
-                      when 'Payroll'                  then 'Debit'
-                      when 'Operating Expenses'       then 'Debit'
-                      when 'Other Income / (Expense)' then 'Mixed'
-                  end as normal_balance
-                , case h2
-                      when 'Revenue'                  then 1
-                      when 'Cost of Goods Sold'       then -1
-                      when 'Payroll'                  then -1
-                      when 'Operating Expenses'       then -1
-                  end::number(2,0) as value_sign
-                , null::varchar as metric_unit
-                , case when h1 = 'Statistic' then case when k_acct = 'BUDGET_KEYS' then 'STOCK' when k_acct in ('BUDGET_ROOMS_SOLD', 'BUDGET_ROOMS_AVAILABLE', 'BUDGET_OPENING_DAYS') then 'FLOW' else 'UNRATIFIED' end end as aggregation_type
-                , seed_source
-            from cls
+                  der.k_lane, der.k_site, der.k_dept, der.k_acct, der.k_rtype
+                , der.asset_name, der.department_name, der.account_number, der.stat_account, der.account_desc
+                , iff(p.account_key is not null, p.h1, der.h1) as h1
+                , iff(p.account_key is not null, p.h2, der.h2) as h2
+                , iff(p.account_key is not null, p.h3, der.h3) as h3
+                , iff(p.account_key is not null, p.h4, der.h4) as h4
+                , iff(p.account_key is not null, p.h5, der.h5) as h5
+                , iff(p.account_key is not null, p.p_l_section, der.p_l_section) as p_l_section
+                , iff(p.account_key is not null, p.normal_balance, der.normal_balance) as normal_balance
+                , iff(p.account_key is not null, p.value_sign, der.value_sign) as value_sign
+                , iff(p.account_key is not null, p.metric_unit, der.metric_unit) as metric_unit
+                , iff(p.account_key is not null, p.aggregation_type, der.aggregation_type) as aggregation_type
+                , iff(p.account_key is not null
+                    , left(p.seed_source || ' | build 30 re-key: carried from the ~BLANK~ department predecessor (D-44)', 500)
+                    , der.seed_source) as seed_source
+                , der.h1 as derived_h1
+                , der.h2 as derived_h2
+                , (p.account_key is not null) as carried
+            from der
+            left join pred p
+                on  p.source_site_code = der.k_site
+                and p.account_key      = der.k_acct
+                and p.record_type      = der.k_rtype
+                and der.k_dept        <> '~BLANK~'
         ) src
             on  tgt.source_lane      = src.k_lane
             and tgt.source_site_code = src.k_site

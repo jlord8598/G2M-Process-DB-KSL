@@ -27,6 +27,10 @@ $$
 -- (added PROPERTY_NAME) is inlined, every new-table column carried (rule 3).
 -- Build 27 (D-53): DEPARTMENT_NAME = STG_BEAUMIER_HIERARCHY.DEPARTMENT on LINE_ITEM,
 -- SPA normalised to Spa (Q-03); DEPARTMENT_NAME_SOURCE names it. HIERARCHY is staged first.
+-- Build 30 (D-44, owner Q-02): DEPARTMENT, a key part (D-05), is the same label as
+-- DEPARTMENT_NAME: STG_BEAUMIER_HIERARCHY.DEPARTMENT on LINE_ITEM, SPA normalised to Spa,
+-- every other label verbatim; null (key '~BLANK~') where the line item has no hierarchy
+-- line. A source rename of a label re-keys that department.
 -- ============================================================================
 declare
     v_rows integer;
@@ -42,7 +46,7 @@ begin
               when loc.hotel_name is not null
                   then 'STG_BEAUMIER_LOCATION_MAP.HOTEL_NAME on HOTEL_CODE; ENTITY_TYPE ' || coalesce(loc.entity_type, '~BLANK~') || ' (build 07 Q-03)'
           end::varchar                                                          as asset_name_source
-        , null::varchar                                                         as department
+        , (case when upper(hd.department) = 'SPA' then 'Spa' else hd.department end)::varchar as department
         , (case when upper(hd.department) = 'SPA' then 'Spa' else hd.department end)::varchar as department_name
         , case when hd.department is not null then 'STG_BEAUMIER_HIERARCHY.DEPARTMENT on LINE_ITEM (REF_HIERARCHY_PL_LINE); SPA normalised to Spa (build 27 Q-03)' end::varchar as department_name_source
         , null::varchar                                                         as account_number

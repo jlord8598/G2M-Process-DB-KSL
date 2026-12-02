@@ -18,8 +18,8 @@ $$
 -- Category (section 6), row by row:
 --   TRIAL_BALANCE          MEASURE_COLUMN ACTUAL_AMOUNT -> ACTUAL,
 --                          BUDGET_AMOUNT -> BUDGET, FORECAST_AMOUNT -> FORECAST
---   OPERATING_STATS_BGT    SCENARIO Budget -> BUDGET (owner Q-12)
---   OPERATING_STATS_PYACT  SCENARIO Actual -> ACTUAL (owner Q-12)
+--   OPS_STATS_DAILY        MEASURE_COLUMN ACTUAL_AMOUNT -> ACTUAL,
+--                          BUDGET_AMOUNT -> BUDGET (build 30; FORECAST is pacing)
 --   anything else unresolved
 -- SCENARIO is carried verbatim; category never replaces it (D-17).
 -- SOURCE_AMOUNT and STAT_VALUE unchanged.
@@ -31,6 +31,15 @@ $$
 --   SOURCE_SIGN_CONVENTION and its source are carried on every stream.
 -- Build 16: source-table literals use the new CLN.BOX_INVESTMENT_DATA names
 -- (CLN_UTIL_TABLE_MAP); same tables, same rows, logic unchanged.
+-- Build 30 (D-44, owner Q-03 / Q-04 / Q-06): OPS_STATS_DAILY replaces
+--   OPERATING_STATS_BGT / _PYACT / _FCST. Its rows are long by LINE_ITEM with
+--   one amount column per scenario: one fact row per non-null ACTUAL_AMOUNT
+--   (ACTUAL) or BUDGET_AMOUNT (BUDGET) cell, SCENARIO and MEASURE_COLUMN the
+--   column name; one pacing row per non-null FORECAST_AMOUNT cell, as-of
+--   SNAPSHOT_DATE, SCENARIO FORECAST_VERSION. Every source row has at least
+--   one non-null cell (M1 b), so every row lands. Identity per column:
+--   facts = non-null ACTUAL + non-null BUDGET cells; pacing rows of this
+--   table = non-null FORECAST cells.
 -- ============================================================================
 declare
     v_is  integer;
@@ -76,17 +85,29 @@ begin
         union all
         select source_lane, source_site_code, asset_name, department, department_name
              , account_number, stat_account, account_key, record_type, record_type_source
-             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
-             , is_subtotal, subtotal_source, source_line_key, source_table, null::varchar as measure_column
+             , stat_unit_family, account_desc, period_end, 'ACTUAL_AMOUNT'::varchar as scenario
+             , iff(record_type = 'STATISTIC', null, actual_amount)::float as source_amount
+             , iff(record_type = 'STATISTIC', actual_amount, null)::float as stat_value
+             , is_subtotal, subtotal_source
+             , (actual_source_file_path || '|' || actual_source_row_number || '|' || line_item)::varchar as source_line_key
+             , source_table, 'ACTUAL_AMOUNT'::varchar as measure_column
              , source_sign_convention, source_sign_convention_source
-        from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_BGT
+        from DEV_G2M_AI.STAGING.STG_NEWBURY_OPS_STATS_DAILY
+        where 1=1
+          and actual_amount is not null  -- one fact row per non-null ACTUAL_AMOUNT cell (owner Q-04)
         union all
         select source_lane, source_site_code, asset_name, department, department_name
              , account_number, stat_account, account_key, record_type, record_type_source
-             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
-             , is_subtotal, subtotal_source, source_line_key, source_table, null::varchar as measure_column
+             , stat_unit_family, account_desc, period_end, 'BUDGET_AMOUNT'::varchar as scenario
+             , iff(record_type = 'STATISTIC', null, budget_amount)::float as source_amount
+             , iff(record_type = 'STATISTIC', budget_amount, null)::float as stat_value
+             , is_subtotal, subtotal_source
+             , (budget_source_file_path || '|' || budget_source_row_number || '|' || line_item)::varchar as source_line_key
+             , source_table, 'BUDGET_AMOUNT'::varchar as measure_column
              , source_sign_convention, source_sign_convention_source
-        from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_PYACT
+        from DEV_G2M_AI.STAGING.STG_NEWBURY_OPS_STATS_DAILY
+        where 1=1
+          and budget_amount is not null  -- one fact row per non-null BUDGET_AMOUNT cell (owner Q-04)
     )
     -- ------------------------------------------------------------------------
     -- category, row by row
@@ -101,13 +122,13 @@ begin
                       then 'BUDGET'
                   when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY' and fact.measure_column = 'FORECAST_AMOUNT'
                       then 'FORECAST'
-                  when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_BUDGET' and fact.scenario = 'Budget'
-                      then 'BUDGET'
-                  when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY_ACTUAL' and fact.scenario = 'Actual'
+                  when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' and fact.measure_column = 'ACTUAL_AMOUNT'
                       then 'ACTUAL'
+                  when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY' and fact.measure_column = 'BUDGET_AMOUNT'
+                      then 'BUDGET'
               end as category
             , case
-                  when fact.source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY' then coalesce(fact.measure_column, '~BLANK~')
+                  when fact.source_table in ('CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY', 'CLN.BOX_INVESTMENT_DATA.CLN_NEWBURY_BOSTON_OPS_STATS_DAILY') then coalesce(fact.measure_column, '~BLANK~')
                   else coalesce(fact.scenario, '~BLANK~')
               end as category_input
         from fact
@@ -235,16 +256,19 @@ begin
     -- filling its own and null elsewhere. AS_OF_DATE is the source's own
     -- as-of column, named in AS_OF_SOURCE: OTB REPORT_DATE, FCST
     -- FILE_REPORT_DATE (owner Q-12), SHOPS REPORTED_DATE (owner Q-13).
+-- Build 30: OPS_STATS_DAILY forecast cells replace FCST: as-of SNAPSHOT_DATE,
+-- SCENARIO FORECAST_VERSION, LINE_ITEM names the one measure the row carries
+-- (ROOMS or REVENUE, in the column of that name); LINE_ITEM is null elsewhere.
     -- ------------------------------------------------------------------------
     create or replace table DEV_G2M_AI.TRANSFORMATION.XFRM_NEWBURY_PACING as
     select
           :P_RUN_ID::varchar as run_id
         , source_lane
         , source_table
-        , file_report_date::date as as_of_date
-        , 'FILE_REPORT_DATE'::varchar as as_of_source
+        , snapshot_date::date as as_of_date
+        , 'SNAPSHOT_DATE'::varchar as as_of_source
         , source_folder::varchar as source_folder
-        , property_name::varchar as property_name
+        , portfolio_name::varchar as property_name
         , hotel_id::varchar as hotel_id
         , null::varchar as hotel_name
         , null::varchar as shop_hotel_id
@@ -252,8 +276,8 @@ begin
         , null::date as report_date
         , null::date as reported_date
         , stay_date::date as stay_date
-        , scenario::varchar as scenario
-        , year_month::varchar as year_month
+        , forecast_version::varchar as scenario
+        , null::varchar as year_month
         , null::varchar as market_segment
         , null::varchar as ota
         , null::boolean as is_bar
@@ -261,18 +285,20 @@ begin
         , null::varchar as room_name
         , null::varchar as room_type
         , null::varchar as rate_comment
-        , rooms::number(38,6) as rooms
-        , revenue::number(38,6) as revenue
+        , iff(upper(line_item) = 'ROOMS', forecast_amount, null)::number(38,6) as rooms
+        , iff(upper(line_item) = 'REVENUE', forecast_amount, null)::number(38,6) as revenue
         , null::number(38,6) as available_rooms
         , null::varchar as postpd
         , null::varchar as data_source
         , null::varchar as data_type
-        , file_report_date::date as file_report_date
-        , file_date::timestamp_tz as file_date
-        , source_file_path::varchar as source_file_path
-        , source_row_number::number(38,0) as source_row_number
-    from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_FCST
+        , null::date as file_report_date
+        , forecast_file_date::timestamp_tz as file_date
+        , forecast_source_file_path::varchar as source_file_path
+        , forecast_source_row_number::number(38,0) as source_row_number
+        , line_item::varchar as line_item
+    from DEV_G2M_AI.STAGING.STG_NEWBURY_OPS_STATS_DAILY
     where 1=1
+      and forecast_amount is not null  -- one pacing row per non-null FORECAST cell (owner Q-04)
     union all
     select
           :P_RUN_ID::varchar as run_id
@@ -308,6 +334,7 @@ begin
         , file_date::timestamp_tz as file_date
         , source_file_path::varchar as source_file_path
         , source_row_number::number(38,0) as source_row_number
+        , null::varchar as line_item
     from DEV_G2M_AI.STAGING.STG_NEWBURY_OPERATING_STATS_SHOPS
     where 1=1
     union all
@@ -345,6 +372,7 @@ begin
         , file_date::timestamp_tz as file_date
         , source_file_path::varchar as source_file_path
         , source_row_number::number(38,0) as source_row_number
+        , null::varchar as line_item
     from DEV_G2M_AI.STAGING.STG_NEWBURY_OTB_1DAY_PICKUP
     where 1=1
     union all
@@ -382,6 +410,7 @@ begin
         , file_date::timestamp_tz as file_date
         , source_file_path::varchar as source_file_path
         , source_row_number::number(38,0) as source_row_number
+        , null::varchar as line_item
     from DEV_G2M_AI.STAGING.STG_NEWBURY_OTB_3DAY_PICKUP
     where 1=1
     ;
