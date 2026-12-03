@@ -26,7 +26,7 @@ $$
 --              classification columns (scripts/reseed_build08.sql).
 -- One derivation branch per lane (DAVIDSON added in build 06; ALTERRA,
 -- ATLANTIC_AVIATION and JW_VENICE in build 11; JW_VENICE rebuilt build 12; HICV added and
--- BEAUMIER rebuilt in build 23). No exception
+-- BEAUMIER rebuilt in build 23; TORTUGA added in build 32). No exception
 -- is caught; an undeclared lane
 -- raises.
 -- Build 16: source-table literals use the new CLN.BOX_INVESTMENT_DATA names
@@ -3747,6 +3747,157 @@ begin
                 , iff(h1 = 'Statistic', 'UNRATIFIED', null)::varchar as aggregation_type
                 , seed_source
             from cls2
+        ) src
+            on  tgt.source_lane      = src.k_lane
+            and tgt.source_site_code = src.k_site
+            and tgt.department       = src.k_dept
+            and tgt.account_key      = src.k_acct
+            and tgt.record_type      = src.k_rtype
+        when matched then update set
+              tgt.last_seen_run_id = :P_RUN_ID
+            , tgt.asset_name = iff(nullif(trim(tgt.asset_name), '') is null and nullif(trim(src.asset_name), '') is not null, src.asset_name, tgt.asset_name)  -- D-53 fill-only
+            , tgt.department_name = iff(nullif(trim(tgt.department_name), '') is null and nullif(trim(src.department_name), '') is not null, src.department_name, tgt.department_name)  -- D-53 fill-only
+            , tgt.account_desc = iff(nullif(trim(tgt.account_desc), '') is null and nullif(trim(src.account_desc), '') is not null, src.account_desc, tgt.account_desc)  -- D-53 fill-only
+        when not matched then insert (
+              source_lane, source_site_code, department, account_key, record_type
+            , asset_name, department_name, account_number, stat_account, account_desc
+            , h1, h2, h3, h4, h5, p_l_section, normal_balance, value_sign
+            , metric_unit, aggregation_type, review_status, seed_source
+            , first_seen_run_id, last_seen_run_id
+        ) values (
+              src.k_lane, src.k_site, src.k_dept, src.k_acct, src.k_rtype
+            , src.asset_name, src.department_name, src.account_number, src.stat_account, src.account_desc
+            , src.h1, src.h2, src.h3, src.h4, src.h5, src.p_l_section, src.normal_balance, src.value_sign
+            , src.metric_unit, src.aggregation_type, 'UNREVIEWED', src.seed_source
+            , :P_RUN_ID, :P_RUN_ID
+        );
+
+    elseif (:P_LANE = 'TORTUGA') then
+        -- ====================================================================
+        -- LANE TORTUGA (build 32, new lane)
+        -- Facts: STG_TORTUGA_INCOME_STATEMENT (pacing never feeds the seeder,
+        -- D-37). H1 / H2 from the source dictionary columns HIERARCHY_LEVEL_1 /
+        -- _2 / _3 (D-46, owner Q-07):
+        --   KPI (RECORD_TYPE STATISTIC) -> Statistic, H2 = HIERARCHY_LEVEL_2 (D-38);
+        --   REVENUE -> Revenue / Revenue;
+        --   EXPENSE '... - PAYROLL' -> Payroll; 'F&B - COGS' -> Cost of Goods Sold;
+        --   other EXPENSE (operating, undistributed, MANAGEMENT FEES,
+        --     NON-OPERATING EXPENSE) -> Operating Expenses, inside EBITDA; H3 =
+        --     HIERARCHY_LEVEL_2 verbatim for MANAGEMENT FEES / NON-OPERATING
+        --     EXPENSE (owner Q-07), else UNCLASSIFIED (D-11);
+        --   BELOW EBITDA -> Below the Line: D&A, Income Taxes, else
+        --     Other Income / (Expense); BELOW NET INCOME -> Below the Line,
+        --     UNCLASSIFIED; no hierarchy -> Unclassified.
+        -- KPI METRIC_UNIT null (none stated); 'ratio' on GUESTS PER ROOM;
+        -- AGGREGATION_TYPE STOCK on ROOMS, KEY ROOMS, FTE (counts at a point) and
+        -- GUESTS PER ROOM (a ratio; owner stop 4 Q-14),
+        -- FLOW on every other KPI (monthly counts, incl. AVAILABLE ROOMS, room
+        -- nights; build 32 M4).
+        -- ====================================================================
+        merge into DEV_G2M_AI.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION tgt
+        using (
+            with
+            -- ----------------------------------------------------------------
+            -- fact staging rows
+            -- ----------------------------------------------------------------
+            fact as (
+                select source_lane, source_site_code, department, account_key, record_type
+                     , asset_name, department_name, account_number, stat_account, account_desc
+                     , hierarchy_level_1, hierarchy_level_2, hierarchy_level_3
+                from DEV_G2M_AI.STAGING.STG_TORTUGA_INCOME_STATEMENT
+            )
+            -- ----------------------------------------------------------------
+            -- extract: one row per five-part key, attributes by MIN()
+            -- ----------------------------------------------------------------
+            , ext as (
+                select
+                      coalesce(nullif(trim(source_lane), ''), '~BLANK~')      as k_lane
+                    , coalesce(nullif(trim(source_site_code), ''), '~BLANK~') as k_site
+                    , coalesce(nullif(trim(department), ''), '~BLANK~')       as k_dept
+                    , coalesce(nullif(trim(account_key), ''), '~BLANK~')      as k_acct
+                    , coalesce(nullif(trim(record_type), ''), '~BLANK~')      as k_rtype
+                    , min(asset_name)                                         as asset_name
+                    , min(department_name)                                    as department_name
+                    , min(account_number)                                     as account_number
+                    , min(stat_account)                                       as stat_account
+                    , min(account_desc)                                       as account_desc
+                    , min(hierarchy_level_1)                                  as l1
+                    , min(hierarchy_level_2)                                  as l2
+                    , min(hierarchy_level_3)                                  as l3
+                from fact
+                where 1=1
+                group by 1, 2, 3, 4, 5
+            )
+            , cls as (
+                select
+                      ext.*
+                    , case
+                          when l1 is null                                                          then 'Unclassified'
+                          when k_rtype = 'STATISTIC'                                               then 'Statistic'
+                          when l1 = 'REVENUE'                                                      then 'Revenue'
+                          when l1 = 'EXPENSE' and l2 in ('BELOW EBITDA', 'BELOW NET INCOME')       then 'Below the Line'
+                          when l1 = 'EXPENSE'                                                      then 'Expense'
+                          else 'Unclassified'
+                      end as h1
+                    , case
+                          when l1 is null                                                          then 'UNCLASSIFIED'
+                          when k_rtype = 'STATISTIC'                                               then coalesce(l2, 'UNCLASSIFIED')
+                          when l1 = 'REVENUE'                                                      then 'Revenue'
+                          when l2 = 'BELOW EBITDA' and l3 in ('DEPRECIATION', 'AMORTIZATION', 'DEPRECIATION & AMORTIZATION') then 'Depreciation & Amortization'
+                          when l2 = 'BELOW EBITDA' and l3 in ('INCOME TAX', 'INCOME TAXES', 'NOT USED (INCOME TAX)') then 'Income Taxes'
+                          when l2 = 'BELOW EBITDA'                                                 then 'Other Income / (Expense)'
+                          when l2 = 'BELOW NET INCOME'                                             then 'UNCLASSIFIED'
+                          when l1 = 'EXPENSE' and l3 like '% - PAYROLL'                            then 'Payroll'
+                          when l1 = 'EXPENSE' and l3 = 'F&B - COGS'                                then 'Cost of Goods Sold'
+                          when l1 = 'EXPENSE'                                                      then 'Operating Expenses'
+                          else 'UNCLASSIFIED'
+                      end as h2
+                    , case
+                          when k_rtype <> 'STATISTIC' and l2 in ('MANAGEMENT FEES', 'NON-OPERATING EXPENSE') then l2
+                          else 'UNCLASSIFIED'
+                      end as h3
+                from ext
+            )
+            select
+                  k_lane, k_site, k_dept, k_acct, k_rtype
+                , asset_name, department_name, account_number, stat_account, account_desc
+                , h1, h2, h3
+                , 'UNCLASSIFIED' as h4
+                , 'UNCLASSIFIED' as h5
+                , case h2
+                      when 'Revenue'                     then 'Gross Profit'
+                      when 'Cost of Goods Sold'          then 'Gross Profit'
+                      when 'Payroll'                     then 'Operating'
+                      when 'Operating Expenses'          then 'Operating'
+                      when 'Depreciation & Amortization' then 'Operating'
+                      when 'Other Income / (Expense)'    then 'Non-Operating'
+                      when 'Income Taxes'                then 'Non-Operating'
+                  end as p_l_section
+                , case h2
+                      when 'Revenue'                     then 'Credit'
+                      when 'Cost of Goods Sold'          then 'Debit'
+                      when 'Payroll'                     then 'Debit'
+                      when 'Operating Expenses'          then 'Debit'
+                      when 'Depreciation & Amortization' then 'Debit'
+                      when 'Other Income / (Expense)'    then 'Mixed'
+                      when 'Income Taxes'                then 'Debit'
+                  end as normal_balance
+                , case h2
+                      when 'Revenue'                     then 1
+                      when 'Cost of Goods Sold'          then -1
+                      when 'Payroll'                     then -1
+                      when 'Operating Expenses'          then -1
+                      when 'Depreciation & Amortization' then -1
+                      when 'Income Taxes'                then -1
+                  end::number(2,0) as value_sign
+                , iff(h1 = 'Statistic' and h2 = 'GUESTS PER ROOM', 'ratio', null)::varchar as metric_unit
+                , case when h1 = 'Statistic' then iff(h2 in ('ROOMS', 'KEY ROOMS', 'FTE', 'GUESTS PER ROOM'), 'STOCK', 'FLOW') end as aggregation_type
+                , case
+                      when h1 = 'Statistic'    then 'KPI line: Statistic, H2 = HIERARCHY_LEVEL_2 (D-38, owner build 32 Q-07)'
+                      when h1 = 'Unclassified' then 'no source hierarchy: Unclassified (build 32 M1)'
+                      else 'source hierarchy ' || coalesce(l1, '') || ' / ' || coalesce(l2, '') || ' / ' || coalesce(l3, '') || ' (D-46, owner build 32 Q-07)'
+                  end as seed_source
+            from cls
         ) src
             on  tgt.source_lane      = src.k_lane
             and tgt.source_site_code = src.k_site
