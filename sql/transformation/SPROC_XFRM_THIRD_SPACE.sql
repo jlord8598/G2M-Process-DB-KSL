@@ -19,6 +19,11 @@ $$
 --       Restricted + Unrestricted Cash in every month (owner Q-10, build 22 M2).
 -- Other group-entity lines (debt, cash, head-office and NFF central costs) are
 -- group-only and stay. Pacing: none (empty). VALUE: PRESENTED (D-50).
+-- Build 31: the four membership tables join the fact union (STATUS, SALES,
+--   LEAVERS, FREEZES). Category ACTUAL by SOURCE_TABLE; their source totals are
+--   Unclassified keys flagged IS_SUBTOTAL, so they route to UNKNOWN as
+--   SOURCE_ROLLUP (owner, stop 3). PL_SITE / PL_SITE_MATCH (owner Q-02) are
+--   carried as attributes (null on PL_MONTHLY); not in semantic.
 -- No filter, no aggregation. The scratch table is dropped before return.
 -- ============================================================================
 declare
@@ -62,7 +67,44 @@ begin
              , is_subtotal, subtotal_source, source_line_key, source_table, measure_column
              , source_sign_convention, source_sign_convention_source
              , report_sheet::varchar as period_type
+             , null::varchar as pl_site, null::varchar as pl_site_match
         from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_PL_MONTHLY
+        union all
+        select source_lane, source_site_code, asset_name, department, department_name
+             , account_number, stat_account, account_key, record_type, record_type_source
+             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
+             , is_subtotal, subtotal_source, source_line_key, source_table, measure_column
+             , source_sign_convention, source_sign_convention_source
+             , report_sheet::varchar as period_type
+             , pl_site, pl_site_match
+        from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_STATUS
+        union all
+        select source_lane, source_site_code, asset_name, department, department_name
+             , account_number, stat_account, account_key, record_type, record_type_source
+             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
+             , is_subtotal, subtotal_source, source_line_key, source_table, measure_column
+             , source_sign_convention, source_sign_convention_source
+             , report_sheet::varchar as period_type
+             , pl_site, pl_site_match
+        from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_SALES
+        union all
+        select source_lane, source_site_code, asset_name, department, department_name
+             , account_number, stat_account, account_key, record_type, record_type_source
+             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
+             , is_subtotal, subtotal_source, source_line_key, source_table, measure_column
+             , source_sign_convention, source_sign_convention_source
+             , report_sheet::varchar as period_type
+             , pl_site, pl_site_match
+        from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_LEAVERS
+        union all
+        select source_lane, source_site_code, asset_name, department, department_name
+             , account_number, stat_account, account_key, record_type, record_type_source
+             , stat_unit_family, account_desc, period_end, scenario, source_amount, stat_value
+             , is_subtotal, subtotal_source, source_line_key, source_table, measure_column
+             , source_sign_convention, source_sign_convention_source
+             , report_sheet::varchar as period_type
+             , pl_site, pl_site_match
+        from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_FREEZES
     )
     -- ------------------------------------------------------------------------
     -- CLUBS lines (D-48 rule a)
@@ -80,6 +122,7 @@ begin
         select
               fact.*
             , case
+                  when fact.source_table in ('CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_STATUS_WEEKLY', 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_SALES_WEEKLY', 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_LEAVERS_WEEKLY', 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_FREEZES_DAILY') then 'ACTUAL'  -- build 31: membership statistics are actuals
                   when fact.measure_column = 'ACTUAL'            then 'ACTUAL'
                   when fact.measure_column = 'FORECAST'          then 'FORECAST'
                   when fact.measure_column = 'PREVIOUS_FORECAST' then 'FORECAST'
@@ -140,6 +183,8 @@ begin
         , cat.source_sign_convention::varchar                  as source_sign_convention
         , cat.source_sign_convention_source::varchar           as source_sign_convention_source
         , cls.aggregation_type::varchar                        as aggregation_type
+        , cat.pl_site::varchar                                 as pl_site
+        , cat.pl_site_match::varchar                           as pl_site_match
         , case
               when cat.d48_loses and cls.h1 <> 'Unclassified'       then 'DUPLICATE_DETAIL'
               when cls.h1 is null and cat.category is not null then 'NOT_IN_MASTER'  -- N-77

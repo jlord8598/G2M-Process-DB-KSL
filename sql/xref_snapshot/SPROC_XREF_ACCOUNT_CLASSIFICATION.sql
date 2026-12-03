@@ -2971,6 +2971,13 @@ begin
         --   Total Capex -> Statistic, H2 Total Capex, CURRENCY, FLOW (as JW CAPEX);
         --   Total Head Office Costs, Total NFF Central Costs (group-only, kept) ->
         --     Expense / Operating Expenses.
+        -- Build 31: the four membership tables (STATUS, SALES, LEAVERS, FREEZES).
+        --   Keys: site = CLUB as written, ACCOUNT_KEY = the measure, LEAVERS
+        --   DEPARTMENT = PLAN_TYPE. Statistic, H2 = the measure (D-38). Source
+        --   totals (club Total, the Live/Deferred/Frozen block, plan TOTAL) are whole
+        --   keys flagged IS_SUBTOTAL, so they seed Unclassified as above and route
+        --   to UNKNOWN as SOURCE_ROLLUP (owner, build 31 stop 3). METRIC_UNIT 'ratio'
+        --   on the two IS_RATIO blocks, else null; STATUS STOCK, the rest FLOW (Q-03).
         -- ====================================================================
         merge into DEV_G2M_AI.XREF_SNAPSHOT.XREF_ACCOUNT_CLASSIFICATION tgt
         using (
@@ -2981,8 +2988,28 @@ begin
             fact as (
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
-                     , is_subtotal, false as is_bs
+                     , is_subtotal, false as is_bs, source_table
                 from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_PL_MONTHLY
+                union all
+                select source_lane, source_site_code, department, account_key, record_type
+                     , asset_name, department_name, account_number, stat_account, account_desc
+                     , is_subtotal, false as is_bs, source_table
+                from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_STATUS
+                union all
+                select source_lane, source_site_code, department, account_key, record_type
+                     , asset_name, department_name, account_number, stat_account, account_desc
+                     , is_subtotal, false as is_bs, source_table
+                from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_SALES
+                union all
+                select source_lane, source_site_code, department, account_key, record_type
+                     , asset_name, department_name, account_number, stat_account, account_desc
+                     , is_subtotal, false as is_bs, source_table
+                from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_LEAVERS
+                union all
+                select source_lane, source_site_code, department, account_key, record_type
+                     , asset_name, department_name, account_number, stat_account, account_desc
+                     , is_subtotal, false as is_bs, source_table
+                from DEV_G2M_AI.STAGING.STG_THIRD_SPACE_MEMBERSHIP_FREEZES
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()
@@ -3001,6 +3028,7 @@ begin
                     , min(account_desc)                                       as account_desc
                     , boolor_agg(is_subtotal)                                 as m_subtotal
                     , boolor_agg(is_bs)                                       as m_bs
+                    , min(source_table)                                       as src_tbl
                 from fact
                 where 1=1
                 group by 1, 2, 3, 4, 5
@@ -3030,7 +3058,9 @@ begin
                           else 'UNCLASSIFIED'
                       end as h2
                     , case
+                          when m_subtotal and src_tbl like '%_OPS_MEMBERSHIP_%'                    then 'membership source total (club Total, Live/Deferred/Frozen block or plan TOTAL): SOURCE_ROLLUP, not classified (owner, build 31)'
                           when m_subtotal                                                          then 'source subtotal or computed line: SOURCE_ROLLUP, not classified (build 22)'
+                          when src_tbl like '%_OPS_MEMBERSHIP_%'                                   then 'membership ' || split_part(src_tbl, '.', 3) || ': Statistic, H2 = the measure (D-38, owner build 31 Q-03)'
                           when k_rtype = 'STATISTIC'                                               then 'KPIs line: Statistic, H2 = the line (D-38, owner Q-10)'
                           when k_acct = 'Total Capex'                                              then 'Total Capex: Statistic, CURRENCY, FLOW (as JW_VENICE CAPEX)'
                           else 'line name ' || k_acct || ' (owner Q-09, Q-10)'
@@ -3064,8 +3094,8 @@ begin
                       when 'Payroll'                  then -1
                       when 'Operating Expenses'       then -1
                   end::number(2,0) as value_sign
-                , iff(k_acct = 'Total Capex', 'CURRENCY', null)::varchar as metric_unit
-                , case when h1 = 'Statistic' then case when k_acct in ('Beginning Membership Count', 'Closing Members') then 'STOCK' when k_acct = 'Total Capex' or k_rtype = 'STATISTIC' then 'FLOW' else 'UNRATIFIED' end end as aggregation_type
+                , case when k_acct = 'Total Capex' then 'CURRENCY' when h1 = 'Statistic' and src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_STATUS_WEEKLY' and k_acct in ('% on freeze', '% of end Feb 2020') then 'ratio' end::varchar as metric_unit
+                , case when h1 = 'Statistic' then case when src_tbl = 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_STATUS_WEEKLY' then 'STOCK' when src_tbl in ('CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_SALES_WEEKLY', 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_LEAVERS_WEEKLY', 'CLN.BOX_INVESTMENT_DATA.CLN_THIRD_SPACE_OPS_MEMBERSHIP_FREEZES_DAILY') then 'FLOW' when k_acct in ('Beginning Membership Count', 'Closing Members') then 'STOCK' when k_acct = 'Total Capex' or k_rtype = 'STATISTIC' then 'FLOW' else 'UNRATIFIED' end end as aggregation_type
                 , seed_source
             from cls
         ) src

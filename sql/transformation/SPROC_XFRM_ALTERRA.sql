@@ -201,6 +201,8 @@ begin
     -- ------------------------------------------------------------------------
     -- pacing: routed on source, own columns (D-24), never classified.
     -- AS_OF_DATE is the source's SNAPSHOT_DATE (M1); every staged column kept.
+    -- Build 31: CLN_ALTERRA_PACE_TRANSIENT_MONTHLY added (owner Q-07 to Q-09): every
+    -- column of both tables listed by name, so the stream's shape is explicit.
     -- ------------------------------------------------------------------------
     create or replace table DEV_G2M_AI.TRANSFORMATION.XFRM_ALTERRA_PACING as
     select
@@ -209,8 +211,74 @@ begin
         , stg.source_table
         , stg.snapshot_date::date as as_of_date
         , 'SNAPSHOT_DATE'::varchar as as_of_source
-        , stg.* exclude (run_id, source_lane, source_table)
+        , stg.source_folder
+        , stg.portfolio_name
+        , stg.snapshot_date
+        , stg.destination
+        , stg.hotel_name
+        , stg.stay_month
+        , stg.stay_month_label
+        , stg.market_segment_category
+        , stg.today_rooms_commit
+        , stg.today_room_revenue_otb
+        , stg.stly_dow_rooms_commit
+        , stg.stly_dow_room_revenue_otb
+        , stg.st2y_dow_rooms_commit
+        , stg.st2y_dow_room_revenue_otb
+        , stg.file_date
+        , stg.source_file_path
+        , stg.source_row_number
+        , stg.property_name
+        , null::varchar as report_tab
+        , null::varchar as resort_line
+        , null::varchar as resort
+        , null::varchar as resort_segment
+        , null::varchar as metric
+        , null::varchar as period_type
+        , null::varchar as period_label
+        , null::number(38,6) as metric_value
+        , null::varchar as metric_text
+        , null::varchar as source_cell
     from DEV_G2M_AI.STAGING.STG_ALTERRA_PACE_BY_STAY_MONTH stg
+    where 1=1
+    union all
+    -- build 31: transient pace (D-51), long by METRIC; same as-of; the union of
+    -- both tables' columns, each source filling its own and null elsewhere
+    select
+          :P_RUN_ID::varchar as run_id
+        , stg.source_lane
+        , stg.source_table
+        , stg.snapshot_date::date as as_of_date
+        , 'SNAPSHOT_DATE'::varchar as as_of_source
+        , stg.source_folder
+        , stg.portfolio_name
+        , stg.snapshot_date
+        , null::varchar as destination
+        , null::varchar as hotel_name
+        , stg.stay_month
+        , null::varchar as stay_month_label
+        , null::varchar as market_segment_category
+        , null::number(38,6) as today_rooms_commit
+        , null::number(38,6) as today_room_revenue_otb
+        , null::number(38,6) as stly_dow_rooms_commit
+        , null::number(38,6) as stly_dow_room_revenue_otb
+        , null::number(38,6) as st2y_dow_rooms_commit
+        , null::number(38,6) as st2y_dow_room_revenue_otb
+        , stg.file_date
+        , stg.source_file_path
+        , stg.source_row_number
+        , null::varchar as property_name
+        , stg.report_tab
+        , stg.resort_line
+        , stg.resort
+        , stg.resort_segment
+        , stg.metric
+        , stg.period_type
+        , stg.period_label
+        , stg.metric_value
+        , stg.metric_text
+        , stg.source_cell
+    from DEV_G2M_AI.STAGING.STG_ALTERRA_PACE_TRANSIENT stg
     where 1=1;
 
     drop table DEV_G2M_AI.TRANSFORMATION.TMP_XFRM_ALTERRA_ROWS;

@@ -50,6 +50,9 @@ $$
 --   UNDER_CANVAS CLN_UNDER_CANVAS_PACE_CANCELLATIONS_MONTHLY: TODAY_ROOMS_COMMIT, TODAY_ROOM_REVENUE_COMMIT, TODAY_ROOMS_COMMIT_PICKUP_7_DAY, TODAY_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, STLY_DATE_ROOMS_COMMIT, STLY_DATE_ROOM_REVENUE_COMMIT, STLY_DATE_ROOMS_COMMIT_PICKUP_7_DAY, STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, FINAL_LY_DATE_ROOMS_COMMIT, FINAL_LY_DATE_ROOM_REVENUE_COMMIT, FINAL_LY_DATE_ROOMS_COMMIT_PICKUP_7_DAY, FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, ST2Y_DATE_ROOMS_COMMIT, ST2Y_DATE_ROOM_REVENUE_COMMIT, ST2Y_DATE_ROOMS_COMMIT_PICKUP_7_DAY, ST2Y_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, TODAY_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, STLY_DOW_ROOMS_COMMIT, STLY_DOW_ROOM_REVENUE_COMMIT, STLY_DOW_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, STLY_DOW_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, FINAL_LY_DOW_ROOMS_COMMIT, FINAL_LY_DOW_ROOM_REVENUE_COMMIT, FINAL_LY_DOW_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, FINAL_LY_DOW_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_28_DAY
 --   UNDER_CANVAS CLN_UNDER_CANVAS_PACE_OTB_MONTHLY: TODAY_ROOMS_COMMIT_PICKUP_7_DAY, STLY_DATE_ROOMS_COMMIT_PICKUP_7_DAY, FINAL_LY_DATE_ROOMS_COMMIT_PICKUP_7_DAY, ST2Y_DATE_ROOMS_COMMIT, ST2Y_DATE_ROOM_REVENUE_COMMIT, ST2Y_DATE_ROOMS_COMMIT_PICKUP_7_DAY, ST2Y_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, TODAY_CANCELED_REVENUE, TODAY_CANCELED_ROOMS, STLY_CANCELED_REVENUE, STLY_CANCELED_ROOMS
 --   UNDER_CANVAS CLN_UNDER_CANVAS_PACE_OTB_WEEKLY: TODAY_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, STLY_DOW_ROOMS_COMMIT, STLY_DOW_ROOM_REVENUE_COMMIT, STLY_DOW_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, STLY_DOW_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, FINAL_LY_DOW_ROOMS_COMMIT, FINAL_LY_DOW_ROOM_REVENUE_COMMIT, FINAL_LY_DOW_ROOM_REVENUE_COMMIT_PICKUP_7_DAY, FINAL_LY_DOW_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_28_DAY, TODAY_CANCELED_REVENUE, TODAY_CANCELED_ROOMS, STLY_CANCELED_REVENUE, STLY_CANCELED_ROOMS
+-- Build 31: ALTERRA transient pace (CLN_ALTERRA_PACE_TRANSIENT_MONTHLY) gets its own
+-- select in the ALTERRA block (k = 1, VANTAGE tab-qualified); the group select reads
+-- only its own table.
 -- Build 29 (N-83): COPY GRANTS keeps the table's grants across the rebuild. A role
 -- added later to the schema's future grants must also be granted on this existing
 -- table directly: future grants apply only to new objects, and COPY GRANTS keeps
@@ -128,7 +131,7 @@ begin
             , 'UNCONFIRMED' as currency_code
             , source_file_path || '|' || source_row_number as source_line_key
             , null as vantage_src
-            , object_delete(object_construct_keep_null(*), 'RUN_ID', 'TODAY_ROOMS_COMMIT', 'TODAY_ROOM_REVENUE_OTB', 'STLY_DOW_ROOMS_COMMIT', 'STLY_DOW_ROOM_REVENUE_OTB', 'ST2Y_DOW_ROOMS_COMMIT', 'ST2Y_DOW_ROOM_REVENUE_OTB') as attributes
+            , object_delete(object_construct_keep_null(*), 'RUN_ID', 'TODAY_ROOMS_COMMIT', 'TODAY_ROOM_REVENUE_OTB', 'STLY_DOW_ROOMS_COMMIT', 'STLY_DOW_ROOM_REVENUE_OTB', 'ST2Y_DOW_ROOMS_COMMIT', 'ST2Y_DOW_ROOM_REVENUE_OTB', 'REPORT_TAB', 'RESORT_LINE', 'RESORT', 'RESORT_SEGMENT', 'METRIC', 'PERIOD_TYPE', 'PERIOD_LABEL', 'METRIC_VALUE', 'METRIC_TEXT', 'SOURCE_CELL') as attributes  -- build 31: transient-only columns left out
             , TODAY_ROOMS_COMMIT::float as TODAY_ROOMS_COMMIT
             , TODAY_ROOM_REVENUE_OTB::float as TODAY_ROOM_REVENUE_OTB
             , STLY_DOW_ROOMS_COMMIT::float as STLY_DOW_ROOMS_COMMIT
@@ -137,6 +140,7 @@ begin
             , ST2Y_DOW_ROOM_REVENUE_OTB::float as ST2Y_DOW_ROOM_REVENUE_OTB
         from DEV_G2M_AI.TRANSFORMATION.XFRM_ALTERRA_PACING
         where 1=1
+          and source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_ALTERRA_PACE_GROUP_MONTHLY'  -- build 31: the transient table has its own select below
     ) unpivot include nulls (value for metric_name in (TODAY_ROOMS_COMMIT, TODAY_ROOM_REVENUE_OTB, STLY_DOW_ROOMS_COMMIT, STLY_DOW_ROOM_REVENUE_OTB, ST2Y_DOW_ROOMS_COMMIT, ST2Y_DOW_ROOM_REVENUE_OTB))
     where 1=1
       -- keep every cell of a declared (table, column); a cell outside the declared
@@ -150,6 +154,63 @@ begin
               ('CLN.BOX_INVESTMENT_DATA.CLN_ALTERRA_PACE_GROUP_MONTHLY', 'ST2Y_DOW_ROOM_REVENUE_OTB'))
            or source_table not in ('CLN.BOX_INVESTMENT_DATA.CLN_ALTERRA_PACE_GROUP_MONTHLY')
            or value is not null)
+    union all
+    -- build 31: CLN_ALTERRA_PACE_TRANSIENT_MONTHLY (owner Q-07, Q-08, Q-09). Long by
+    -- METRIC (k = 1). VANTAGE = REPORT_TAB / the metric's vantage, so no sum crosses
+    -- tabs; Rev Summary is the primary tab (sources.md). SEGMENT 'Transient' on resort
+    -- totals, 'Transient - <RESORT_SEGMENT>' on segment lines. Total sites (West /
+    -- Central / East Subtotal, Alterra Total) verbatim, flagged IS_TOTAL_SITE in
+    -- ATTRIBUTES. Weekly Pick Up is revenue (CURRENCY). Currency UNCONFIRMED (N-18).
+    select
+          :P_RUN_ID::varchar                as run_id
+        , source_lane::varchar              as source_lane
+        , resort::varchar                   as site
+        , resort_line::varchar              as site_name
+        , snapshot_date::date               as snapshot_date
+        , 'SNAPSHOT_DATE'::varchar          as snapshot_source
+        , date_trunc('month', stay_month)::date as stay_period_start
+        , stay_month::date                  as stay_period_end
+        , 'MONTH'::varchar                  as stay_grain
+        , ('Transient' || iff(resort_segment is null, '', ' - ' || resort_segment))::varchar as segment
+        , 'transient pace table; RESORT_SEGMENT'::varchar as segment_source
+        , null::varchar                     as booking_status
+        , (report_tab || ' / ' || case
+              when metric in ('Monthly Budget', 'Capacity Budget', 'Prior Month Rev Budget') then 'BUDGET'
+              when metric in ('Monthly PY Actuals', 'Prior Month Revenue (LY)')               then 'PY_ACTUAL'
+              when metric in ('Monthly 2Y Actuals', 'Prior Month Revenue (2Y)')               then '2Y_ACTUAL'
+              when metric = 'Prior Month Revenue'                                              then 'PRIOR_MONTH_ACTUAL'
+              when metric = '% Variance'                                                       then 'VARIANCE'
+              when metric like '%ST2Y%'                                                        then 'ST2Y'
+              when metric like '%STLY%'                                                        then 'STLY'
+              else 'OTB'
+          end)::varchar as vantage
+        , metric::varchar                   as metric_name
+        , (case
+              when metric like '%ADR%' or metric like 'RevPAR%'                                        then 'RATE'
+              when metric like '%Occ %%' or metric like 'Hotel %%' or metric = '% Variance'              then 'RATIO'
+              when metric like '%RN %' or metric like '%RN' or metric like '%Capacity%'                  then 'ROOMS'
+              else 'CURRENCY'
+          end)::varchar as metric_unit
+        , ((case
+              when metric like '%ADR%' or metric like 'RevPAR%'                                        then 'RATE'
+              when metric like '%Occ %%' or metric like 'Hotel %%' or metric = '% Variance'              then 'RATIO'
+              when metric like '%RN %' or metric like '%RN' or metric like '%Capacity%'                  then 'ROOMS'
+              else 'CURRENCY'
+          end) in ('ROOMS', 'CURRENCY'))::boolean as is_additive
+        , metric_value::float               as value
+        , iff((case
+              when metric like '%ADR%' or metric like 'RevPAR%'                                        then 'RATE'
+              when metric like '%Occ %%' or metric like 'Hotel %%' or metric = '% Variance'              then 'RATIO'
+              when metric like '%RN %' or metric like '%RN' or metric like '%Capacity%'                  then 'ROOMS'
+              else 'CURRENCY'
+          end) in ('CURRENCY', 'RATE'), 'UNCONFIRMED', null)::varchar as currency_code
+        , (snapshot_date = max(snapshot_date) over (partition by resort, source_table))::boolean as is_latest_snapshot
+        , source_table::varchar             as source_table
+        , (source_file_path || '|' || report_tab || '|' || source_cell)::varchar as source_line_key
+        , object_insert(object_delete(object_construct_keep_null(*), 'RUN_ID', 'METRIC_VALUE', 'DESTINATION', 'HOTEL_NAME', 'STAY_MONTH_LABEL', 'MARKET_SEGMENT_CATEGORY', 'TODAY_ROOMS_COMMIT', 'TODAY_ROOM_REVENUE_OTB', 'STLY_DOW_ROOMS_COMMIT', 'STLY_DOW_ROOM_REVENUE_OTB', 'ST2Y_DOW_ROOMS_COMMIT', 'ST2Y_DOW_ROOM_REVENUE_OTB', 'PROPERTY_NAME'), 'IS_TOTAL_SITE', resort in ('West Subtotal', 'Central Subtotal', 'East Subtotal', 'Alterra Total'))::object as attributes
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_ALTERRA_PACING
+    where 1=1
+      and source_table = 'CLN.BOX_INVESTMENT_DATA.CLN_ALTERRA_PACE_TRANSIENT_MONTHLY'
     -- END LANE ALTERRA
     union all
     -- BEGIN LANE BEAUMIER

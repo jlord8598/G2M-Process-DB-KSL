@@ -30,6 +30,11 @@ begin
     v_log := v_log || '; ' || v_r;
     v_models := v_models + 1;
 
+    -- build 31: transient pace (D-51)
+    call DEV_G2M_AI.STAGING.SPROC_STG_ALTERRA_PACE_TRANSIENT(:v_run_id) into :v_r;
+    v_log := v_log || '; ' || v_r;
+    v_models := v_models + 1;
+
     -- ------------------------------------------------------------------------
     -- model calls: lane dictionaries
     -- ------------------------------------------------------------------------
