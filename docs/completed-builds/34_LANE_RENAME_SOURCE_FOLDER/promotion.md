@@ -29,8 +29,8 @@ Every table was proven hash-equal to the old lane's on the same extract (M3-M6).
 | 6 | Dead-pair preview | 30, equal to DEV_G2M_AI. |
 | 7 | RETIRE_RENAMED_LANES_B34 | 20,702 retired: history, master, DEV1 snapshot and DEV_G2M_AI snapshot 20,702 each. Master 417,909 (417,127 + 782 new keys); 0 old-lane keys left. |
 | 8 | Single-lane reruns (HERITAGE_GOLF, JW_MARRIOTT_VENICE, NEWBURY_BOSTON, PIG_HOTELS) | 0 new keys each. |
-| 9 | Reconciles on DEV1 | **Not reported** (the owner's message read `<result>`). To be filled in when sent. |
-| 10 | SEM grants | **Not reported** (`<result>`). To be filled in when sent. |
+| 9 | Reconciles on DEV1 | reconcile_HERITAGE_GOLF, reconcile_JW_MARRIOTT_VENICE, reconcile_NEWBURY_BOSTON, reconcile_PIG_HOTELS: TOTAL FAILURES 0 each. reconcile_PACING (v_db DEV1): 0. build34_check2n: 0 on every line, including no old lane name in SEMANTIC. SEM_AI_INCOME_STATEMENT_ACTUAL by lane, new names only: HERITAGE_GOLF 191,956, JW_MARRIOTT_VENICE 1,160, NEWBURY_BOSTON 13,092, PIG_HOTELS 12,144 (equal to DEV_G2M_AI). |
+| 10 | SEM grants | OWNERSHIP + the 4 SELECT roles, intact. BK_B34 kept as the latest master backup. |
 
 ## Close-out
 
