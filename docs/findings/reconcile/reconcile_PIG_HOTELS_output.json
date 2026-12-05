@@ -1,0 +1,712 @@
+[
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_FIN_PL_MONTHLY",
+        "METRIC": "AMT",
+        "CLN": 102397061.9689,
+        "STG": 102397061.9689,
+        "XFRM": 102397061.9689,
+        "SEM": 102397061.9689,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_FIN_PL_MONTHLY",
+        "METRIC": "BUDGET_AMOUNT",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_FIN_PL_MONTHLY",
+        "METRIC": "ROWS",
+        "CLN": 25056.0,
+        "STG": 25056.0,
+        "XFRM": 25056.0,
+        "SEM": 25056.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_FIN_PL_MONTHLY",
+        "METRIC": "STAT",
+        "CLN": 170892.46,
+        "STG": 170892.46,
+        "XFRM": 170892.46,
+        "SEM": 170892.46,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOMS_COMMIT",
+        "CLN": 449548.0,
+        "STG": 449548.0,
+        "XFRM": 449548.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 144484537.853,
+        "STG": 144484537.853,
+        "XFRM": 144484537.853,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "ROWS",
+        "CLN": 5184.0,
+        "STG": 5184.0,
+        "XFRM": 5184.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "SOURCE_ROW_NUMBER",
+        "CLN": 2477952.0,
+        "STG": 2477952.0,
+        "XFRM": 2477952.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "ST2Y_DATE_ROOMS_COMMIT",
+        "CLN": 55032.0,
+        "STG": 55032.0,
+        "XFRM": 55032.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "ST2Y_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 12840311.198,
+        "STG": 12840311.198,
+        "XFRM": 12840311.198,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "STLY_DATE_ROOMS_COMMIT",
+        "CLN": 51685.0,
+        "STG": 51685.0,
+        "XFRM": 51685.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "STLY_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 16767002.21,
+        "STG": 16767002.21,
+        "XFRM": 16767002.21,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_ROOMS_COMMIT",
+        "CLN": 60369.0,
+        "STG": 60369.0,
+        "XFRM": 60369.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_ROOM_REVENUE_COMMIT",
+        "CLN": 20841500.0,
+        "STG": 20841500.0,
+        "XFRM": 20841500.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": -2727.471076,
+        "STG": -2727.471076,
+        "XFRM": -2727.471076,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": -389179.0,
+        "STG": -389179.0,
+        "XFRM": -389179.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": -4052.174223,
+        "STG": -4052.174223,
+        "XFRM": -4052.174223,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": -123643037.853,
+        "STG": -123643037.853,
+        "XFRM": -123643037.853,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": 1565.35012,
+        "STG": 1565.35012,
+        "XFRM": 1565.35012,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": 5337.0,
+        "STG": 5337.0,
+        "XFRM": 5337.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": 559.615893,
+        "STG": 559.615893,
+        "XFRM": 559.615893,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": 8001188.802,
+        "STG": 8001188.802,
+        "XFRM": 8001188.802,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": 322.606821,
+        "STG": 322.606821,
+        "XFRM": 322.606821,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": 8684.0,
+        "STG": 8684.0,
+        "XFRM": 8684.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": 316.818253,
+        "STG": 316.818253,
+        "XFRM": 316.818253,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_NEXT_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": 4074497.79,
+        "STG": 4074497.79,
+        "XFRM": 4074497.79,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOMS_COMMIT",
+        "CLN": 458250.0,
+        "STG": 458250.0,
+        "XFRM": 458250.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOMS_COMMIT_PICKUP_7_DAY",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 141376315.968,
+        "STG": 141376315.968,
+        "XFRM": 141376315.968,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "ROWS",
+        "CLN": 5184.0,
+        "STG": 5184.0,
+        "XFRM": 5184.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "SOURCE_ROW_NUMBER",
+        "CLN": 2477952.0,
+        "STG": 2477952.0,
+        "XFRM": 2477952.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "ST2Y_DATE_ROOMS_COMMIT",
+        "CLN": 390574.0,
+        "STG": 390574.0,
+        "XFRM": 390574.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "ST2Y_DATE_ROOMS_COMMIT_PICKUP_7_DAY",
+        "CLN": 3469.0,
+        "STG": 3469.0,
+        "XFRM": 3469.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "ST2Y_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 116328845.91,
+        "STG": 116328845.91,
+        "XFRM": 116328845.91,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "ST2Y_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY",
+        "CLN": 1024677.539,
+        "STG": 1024677.539,
+        "XFRM": 1024677.539,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "STLY_DATE_ROOMS_COMMIT",
+        "CLN": 446240.0,
+        "STG": 446240.0,
+        "XFRM": 446240.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "STLY_DATE_ROOMS_COMMIT_PICKUP_7_DAY",
+        "CLN": 3752.0,
+        "STG": 3752.0,
+        "XFRM": 3752.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "STLY_DATE_ROOM_REVENUE_COMMIT",
+        "CLN": 138099652.906,
+        "STG": 138099652.906,
+        "XFRM": 138099652.906,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY",
+        "CLN": 1058841.192,
+        "STG": 1058841.192,
+        "XFRM": 1058841.192,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_ROOMS_COMMIT",
+        "CLN": 449563.0,
+        "STG": 449563.0,
+        "XFRM": 449563.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_ROOMS_COMMIT_PICKUP_7_DAY",
+        "CLN": 3016.0,
+        "STG": 3016.0,
+        "XFRM": 3016.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_ROOM_REVENUE_COMMIT",
+        "CLN": 144488784.793,
+        "STG": 144488784.793,
+        "XFRM": 144488784.793,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_ROOM_REVENUE_COMMIT_PICKUP_7_DAY",
+        "CLN": 1047464.066,
+        "STG": 1047464.066,
+        "XFRM": 1047464.066,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": 1992.470809,
+        "STG": 1992.470809,
+        "XFRM": 1992.470809,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": -8687.0,
+        "STG": -8687.0,
+        "XFRM": -8687.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOMS_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": 3016.0,
+        "STG": 3016.0,
+        "XFRM": 3016.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": 2051.14306,
+        "STG": 2051.14306,
+        "XFRM": 2051.14306,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": 3112468.825,
+        "STG": 3112468.825,
+        "XFRM": 3112468.825,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_FINAL_LY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": 1047464.066,
+        "STG": 1047464.066,
+        "XFRM": 1047464.066,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": 11584.752032,
+        "STG": 11584.752032,
+        "XFRM": 11584.752032,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": 58989.0,
+        "STG": 58989.0,
+        "XFRM": 58989.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": -146.58332,
+        "STG": -146.58332,
+        "XFRM": -146.58332,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOMS_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": -453.0,
+        "STG": -453.0,
+        "XFRM": -453.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": 14126.800594,
+        "STG": 14126.800594,
+        "XFRM": 14126.800594,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": 28159938.883,
+        "STG": 28159938.883,
+        "XFRM": 28159938.883,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": 553608.741566,
+        "STG": 553608.741566,
+        "XFRM": 553608.741566,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_ST2Y_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": 22786.527,
+        "STG": 22786.527,
+        "XFRM": 22786.527,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_CHANGE",
+        "CLN": 2097.23146,
+        "STG": 2097.23146,
+        "XFRM": 2097.23146,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_DIFF",
+        "CLN": 3323.0,
+        "STG": 3323.0,
+        "XFRM": 3323.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": -164.868834,
+        "STG": -164.868834,
+        "XFRM": -164.868834,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOMS_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": -736.0,
+        "STG": -736.0,
+        "XFRM": -736.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_CHANGE",
+        "CLN": 2163.215646,
+        "STG": 2163.215646,
+        "XFRM": 2163.215646,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_DIFF",
+        "CLN": 6389131.887,
+        "STG": 6389131.887,
+        "XFRM": 6389131.887,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_CHANGE",
+        "CLN": -530059.985994,
+        "STG": -530059.985994,
+        "XFRM": -530059.985994,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_PACE_THIS_YEAR",
+        "METRIC": "TODAY_VS_STLY_DATE_ROOM_REVENUE_COMMIT_PICKUP_7_DAY_DIFF",
+        "CLN": -11377.126,
+        "STG": -11377.126,
+        "XFRM": -11377.126,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_REF_ACCOUNTS",
+        "METRIC": "ROWS",
+        "CLN": 1044.0,
+        "STG": 1044.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "PIG_HOTELS_REF_ACCOUNTS",
+        "METRIC": "ROW_COUNT",
+        "CLN": 12528.0,
+        "STG": 12528.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "PIG_HOTELS",
+        "SOURCE_TABLE": "TOTAL",
+        "METRIC": "FAILURES",
+        "CLN": 0.0,
+        "STG": null,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    }
+]

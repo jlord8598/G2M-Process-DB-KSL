@@ -103,7 +103,7 @@ begin
     where 1=1
     -- END LANE PEREGRINE_RESORTS
     union all
-    -- BEGIN LANE HHG
+    -- BEGIN LANE HERITAGE_GOLF
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -137,11 +137,11 @@ begin
         , source_table::varchar       as source_table
         , metric_unit::varchar        as metric_unit
         , aggregation_type::varchar   as aggregation_type
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_HHG_OPERATING_METRICS
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_HERITAGE_GOLF_OPERATING_METRICS
     where 1=1
-    -- END LANE HHG
+    -- END LANE HERITAGE_GOLF
     union all
-    -- BEGIN LANE NEWBURY
+    -- BEGIN LANE NEWBURY_BOSTON
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -175,9 +175,9 @@ begin
         , source_table::varchar       as source_table
         , metric_unit::varchar        as metric_unit
         , aggregation_type::varchar   as aggregation_type
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_NEWBURY_OPERATING_METRICS
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_NEWBURY_BOSTON_OPERATING_METRICS
     where 1=1
-    -- END LANE NEWBURY
+    -- END LANE NEWBURY_BOSTON
     union all
     -- BEGIN LANE HERSHA
     select
@@ -407,7 +407,7 @@ begin
     where 1=1
     -- END LANE ATLANTIC_AVIATION
     union all
-    -- BEGIN LANE JW_VENICE
+    -- BEGIN LANE JW_MARRIOTT_VENICE
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -441,9 +441,9 @@ begin
         , source_table::varchar       as source_table
         , metric_unit::varchar        as metric_unit
         , aggregation_type::varchar   as aggregation_type
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_JW_VENICE_OPERATING_METRICS
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_JW_MARRIOTT_VENICE_OPERATING_METRICS
     where 1=1
-    -- END LANE JW_VENICE
+    -- END LANE JW_MARRIOTT_VENICE
     union all
     -- BEGIN LANE UNDER_CANVAS
     select
@@ -483,7 +483,7 @@ begin
     where 1=1
     -- END LANE UNDER_CANVAS
     union all
-    -- BEGIN LANE THE_PIG
+    -- BEGIN LANE PIG_HOTELS
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -517,9 +517,9 @@ begin
         , source_table::varchar       as source_table
         , metric_unit::varchar        as metric_unit
         , aggregation_type::varchar   as aggregation_type
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_THE_PIG_OPERATING_METRICS
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_PIG_HOTELS_OPERATING_METRICS
     where 1=1
-    -- END LANE THE_PIG
+    -- END LANE PIG_HOTELS
     union all
     -- BEGIN LANE W_SHERATON_MALDIVES
     select

@@ -1,0 +1,21 @@
+# Build 34 - Open questions
+
+**Blocking** means M2 cannot start until it is answered. Q-01 to Q-09 were answered by the Owner on 2026-12-05, about 10:10 PT.
+
+| # | Question | Blocking | Options / recommendation | Answer |
+|---|---|---|---|---|
+| Q-01 | **The freeze window.** The brief reads `<start> to <end> MT`; the closing line says "Freeze until 10pm, 11 hours". | Yes | Recorded as 2026-12-05, from the 07:36-07:41 PT reload until 22:00 MT (21:00 PT), covering CLN.BOX_INVESTMENT_DATA. | **Confirmed:** to 22:00 MT today (21:00 PT), CLN.BOX_INVESTMENT_DATA, baseline as taken at 09:59 PT. |
+| Q-02 | **Declare HHG, JW_VENICE, NEWBURY and THE_PIG rebuilt (D-44), with the rename as an exception** to "a rebuilt lane keeps its name". That permits calling their old MAINs once more, replacing their 4 seeder branches and 27 lane blocks, creating 48 procedures under the new names, and dropping the 48 old procedures and 52 old tables. | Yes | Declare; amend CLAUDE.md at close-out: D-32 replaced; a D-44 rename note; names in D-48, D-50, D-51 and D-52 updated. | **Declared:** rebuilt under new names (D-44 exception), with the CLAUDE.md amendments as listed. |
+| Q-03 | **How the new lanes' classification rows are created.** | Yes | A: relabel copy (recommended). B: fresh seed. | **A, approved:** relabel copy, all 24 columns unchanged except SOURCE_LANE, so the seeder inserts 0. Recorded as a **one-time Owner-approved write outside the seeder.** |
+| Q-04 | **Retiring the 20,702 old keys** (SPROC_RETIRE_KEYS cannot, M1 §3). | Stop 4 runbook | A: RENAMED scope. B: one-off script with a map (recommended). C: rename in place. | **B:** a one-off Owner script with the old-to-new successor map under a recorded D-54 exception. Guards: count; 0 reviewed; the old lane has no MAINs in the env; every old key's exact successor is in the master and seen in the new lane's latest run. One transaction for history, master and both snapshots, plus a snapshot-only part for the N_new keys. Saved as a reviewed file in the build folder and given at stop 4 with expected counts. **Open item:** a RENAMED scope in SPROC_RETIRE_KEYS can go into build 33 if renames recur. |
+| Q-05 | **Four CLN tables created by this morning's reload**, read by no lane. | No | Out of scope; open item. | **Agreed:** out of scope; open item. |
+| Q-06 | **Other lanes' text naming the old lanes** (W_SHERATON_MALDIVES and THIRD_SPACE SUBTOTAL_SOURCE strings, comments). | No | Leave them. | **Agreed:** leave them. |
+| Q-07 | **DEV1 objects, DEV1.REPORTING filters, the iLevel mapping, and the `Claude outputs/` files.** | No | The Owner lists and checks these before stop 4. | The Owner checks DEV1 and the iLevel mapping and sends results before stop 4. **Update the `Claude outputs/` files after promotion.** |
+| Q-08 | **New object names:** only the lane part changes. | No | Keep subject suffixes. | **Agreed.** |
+| Q-09 | **`docs/open-items.md`.** | No | One N-item with the rename map. | **Agreed:** one N-item with the rename map (N-95). |
+| Q-10 | **Dead pairs in the retirement (M6).** 30 HERITAGE_GOLF keys are not in the lane's latest run under either name (dead as HHG, copied dead). Q-04's guard "successor seen in the new lane's latest run" can never pass for them. Also: Q-04's snapshot-only part is not needed, since N_new = 0 (M2). | Stop 4 | A: accept the split guard: G5 (a key live under the old name must be live under the new name) and G7 (dead pairs = an expected count, from DEV1's preview query), and retire all 20,702 (recommended; the master keeps each key under the new name). B: retire only live keys (20,672 in DEV_G2M_AI) and leave the 30 dead HHG keys to the D-54 process. | **A (Owner, stop 4):** accept the split guard (live under the old name must be live under the new; dead under both must equal the step 6 preview count) and retire all 20,702. |
+
+## Stops
+
+- **Stop 3:** approved by the Owner (relabel copy, M4-M6, cleanup, checks 1-6, reconciles, retirement script). The ASSET_NAME_SOURCE mapping `STG_HHG_` -> `STG_HERITAGE_GOLF_` was accepted as the only text mapping. Stop 4 counts are exact: merge 20,702 inserts / 0 updates; retirement 20,702, no snapshot-only part.
+- **Stop 4:** Q-10, and the promotion runbook `findings/deploy/RUNBOOK_BUILD34.sql`.

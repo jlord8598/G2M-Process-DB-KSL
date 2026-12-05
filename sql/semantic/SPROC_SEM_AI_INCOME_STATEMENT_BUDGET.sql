@@ -107,7 +107,7 @@ begin
       and category = 'BUDGET'
     -- END LANE PEREGRINE_RESORTS
     union all
-    -- BEGIN LANE HHG
+    -- BEGIN LANE HERITAGE_GOLF
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -141,12 +141,12 @@ begin
         , source_table::varchar       as source_table
         , value_sign::number(2,0)     as value_sign
         , value::float                as value
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_HHG_INCOME_STATEMENT
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_HERITAGE_GOLF_INCOME_STATEMENT
     where 1=1
       and category = 'BUDGET'
-    -- END LANE HHG
+    -- END LANE HERITAGE_GOLF
     union all
-    -- BEGIN LANE NEWBURY
+    -- BEGIN LANE NEWBURY_BOSTON
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -180,10 +180,10 @@ begin
         , source_table::varchar       as source_table
         , value_sign::number(2,0)     as value_sign
         , value::float                as value
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_NEWBURY_INCOME_STATEMENT
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_NEWBURY_BOSTON_INCOME_STATEMENT
     where 1=1
       and category = 'BUDGET'
-    -- END LANE NEWBURY
+    -- END LANE NEWBURY_BOSTON
     union all
     -- BEGIN LANE HERSHA
     select
@@ -419,7 +419,7 @@ begin
       and category = 'BUDGET'
     -- END LANE ATLANTIC_AVIATION
     union all
-    -- BEGIN LANE JW_VENICE
+    -- BEGIN LANE JW_MARRIOTT_VENICE
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -453,10 +453,10 @@ begin
         , source_table::varchar       as source_table
         , value_sign::number(2,0)     as value_sign
         , value::float                as value
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_JW_VENICE_INCOME_STATEMENT
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_JW_MARRIOTT_VENICE_INCOME_STATEMENT
     where 1=1
       and category = 'BUDGET'
-    -- END LANE JW_VENICE
+    -- END LANE JW_MARRIOTT_VENICE
     union all
     -- BEGIN LANE UNDER_CANVAS
     select
@@ -497,7 +497,7 @@ begin
       and category = 'BUDGET'
     -- END LANE UNDER_CANVAS
     union all
-    -- BEGIN LANE THE_PIG
+    -- BEGIN LANE PIG_HOTELS
     select
           :P_RUN_ID::varchar          as run_id
         , source_lane::varchar        as source_lane
@@ -531,10 +531,10 @@ begin
         , source_table::varchar       as source_table
         , value_sign::number(2,0)     as value_sign
         , value::float                as value
-    from DEV_G2M_AI.TRANSFORMATION.XFRM_THE_PIG_INCOME_STATEMENT
+    from DEV_G2M_AI.TRANSFORMATION.XFRM_PIG_HOTELS_INCOME_STATEMENT
     where 1=1
       and category = 'BUDGET'
-    -- END LANE THE_PIG
+    -- END LANE PIG_HOTELS
     union all
     -- BEGIN LANE W_SHERATON_MALDIVES
     select

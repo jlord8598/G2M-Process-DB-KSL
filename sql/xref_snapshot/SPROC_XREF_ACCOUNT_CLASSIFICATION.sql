@@ -31,6 +31,9 @@ $$
 -- raises.
 -- Build 16: source-table literals use the new CLN.BOX_INVESTMENT_DATA names
 -- (CLN_UTIL_TABLE_MAP); same tables, same rows, logic unchanged.
+-- Build 34: lanes HHG, JW_VENICE, NEWBURY, THE_PIG renamed HERITAGE_GOLF, JW_MARRIOTT_VENICE,
+-- NEWBURY_BOSTON, PIG_HOTELS (lane name from SOURCE_FOLDER, D-32): their four branches only;
+-- other lanes' branches unchanged, including seed-source text citing the old names.
 -- ============================================================================
 declare
     v_before integer;
@@ -550,9 +553,9 @@ begin
             , :P_RUN_ID, :P_RUN_ID
         );
 
-    elseif (:P_LANE = 'HHG') then
+    elseif (:P_LANE = 'HERITAGE_GOLF') then
         -- ====================================================================
-        -- LANE HHG (build 02)
+        -- LANE HERITAGE_GOLF (build 02)
         -- Facts: TR12_DATA, FORECAST_ANAPLAN, ROUNDS_DETAIL, BUDGET_BY_CLUB (build 15).
         -- STATISTIC: H1 Statistic first. H2 'ROUNDS_COUNT' (ROUNDS_DETAIL,
         --   the source's column name) or 'STAT_9' (TR12 dept 999, the source's
@@ -562,7 +565,7 @@ begin
         -- Anaplan: the LINE_ITEM name as the stated section, the map approved
         --   by the owner at stop 3 (Q-04). An unmapped item is Unclassified.
         -- Build 10 (D-46, owner Q-03, Q-04, Q-09, stop 2 correction): TR12 money
-        --   H1/H2 from STG_HHG_CHART_OF_ACCOUNTS.ACCOUNT_TYPE on department +
+        --   H1/H2 from STG_HERITAGE_GOLF_CHART_OF_ACCOUNTS.ACCOUNT_TYPE on department +
         --   natural account (segments 2, 3). Where the department is not listed,
         --   the account's type if it has one type at every listed department;
         --   mixed-type accounts (49950, 51990, 52100) and accounts with no COA
@@ -590,27 +593,27 @@ begin
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_HHG_TR12_DATA
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_TR12_DATA
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_HHG_FORECAST_ANAPLAN
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_FORECAST_ANAPLAN
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_HHG_ROUNDS_DETAIL
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_ROUNDS_DETAIL
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_HHG_BUDGET_BY_CLUB
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_BUDGET_BY_CLUB
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_HHG_MEMBERSHIP_MONTHLY
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_MEMBERSHIP_MONTHLY
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()
@@ -676,13 +679,13 @@ begin
             -- ----------------------------------------------------------------
             , coa as (
                 select department_code as c_dept, natural_account as c_nat, min(account_type) as c_type
-                from DEV_G2M_AI.STAGING.STG_HHG_CHART_OF_ACCOUNTS
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_CHART_OF_ACCOUNTS
                 where 1=1
                 group by 1, 2
             )
             , coa_nat as (
                 select natural_account as c_nat, min(account_type) as c_type
-                from DEV_G2M_AI.STAGING.STG_HHG_CHART_OF_ACCOUNTS
+                from DEV_G2M_AI.STAGING.STG_HERITAGE_GOLF_CHART_OF_ACCOUNTS
                 where 1=1
                 group by 1
                 having count(distinct account_type) = 1
@@ -856,9 +859,9 @@ begin
             , :P_RUN_ID, :P_RUN_ID
         );
 
-    elseif (:P_LANE = 'NEWBURY') then
+    elseif (:P_LANE = 'NEWBURY_BOSTON') then
         -- ====================================================================
-        -- LANE NEWBURY (build 02)
+        -- LANE NEWBURY_BOSTON (build 02)
         -- Facts: TRIAL_BALANCE, OPS_STATS_DAILY (build 30; was OPERATING_STATS_BGT / _PYACT).
         -- STATISTIC (VALUE_TYPE STAT): H1 Statistic first; H2 = the
         --   SUBACCOUNT label as stated, carried as STAT_UNIT_FAMILY (D-38).
@@ -888,12 +891,12 @@ begin
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_NEWBURY_TRIAL_BALANCE
+                from DEV_G2M_AI.STAGING.STG_NEWBURY_BOSTON_TRIAL_BALANCE
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , source_table, stat_unit_family
-                from DEV_G2M_AI.STAGING.STG_NEWBURY_OPS_STATS_DAILY
+                from DEV_G2M_AI.STAGING.STG_NEWBURY_BOSTON_OPS_STATS_DAILY
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()
@@ -2258,9 +2261,9 @@ begin
             , :P_RUN_ID, :P_RUN_ID
         );
 
-    elseif (:P_LANE = 'JW_VENICE') then
+    elseif (:P_LANE = 'JW_MARRIOTT_VENICE') then
         -- ====================================================================
-        -- LANE JW_VENICE (build 11; rebuilt build 12, D-44)
+        -- LANE JW_MARRIOTT_VENICE (build 11; rebuilt build 12, D-44)
         -- Facts: FCAST_ACT_FORECAST, FCAST_BY_PERIOD (DEPARTMENT = SECTION,
         --   ACCOUNT_KEY = LINE_ITEM); FTE, HEADCOUNT (DEPARTMENT = DEPARTMENT_LABEL,
         --   ACCOUNT_KEY = the table subject, Q-04).
@@ -2296,32 +2299,32 @@ begin
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, false as is_mpd, false as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_FCAST_ACT_FORECAST
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_FCAST_ACT_FORECAST
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, false as is_mpd, false as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_FCAST_BY_PERIOD
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_FCAST_BY_PERIOD
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, false as is_mpd, false as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_FTE
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_FTE
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, false as is_mpd, false as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_HEADCOUNT
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_HEADCOUNT
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, true as is_mpd, false as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_MONTHLY_PL_DEPT
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_MONTHLY_PL_DEPT
                 union all
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
                      , is_subtotal, subtotal_source, false as is_mpd, true as is_capex
-                from DEV_G2M_AI.STAGING.STG_JW_VENICE_CAPEX
+                from DEV_G2M_AI.STAGING.STG_JW_MARRIOTT_VENICE_CAPEX
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()
@@ -2652,9 +2655,9 @@ begin
             , :P_RUN_ID, :P_RUN_ID
         );
 
-    elseif (:P_LANE = 'THE_PIG') then
+    elseif (:P_LANE = 'PIG_HOTELS') then
         -- ====================================================================
-        -- LANE THE_PIG (build 21; pacing-only before, D-44)
+        -- LANE PIG_HOTELS (build 21; pacing-only before, D-44)
         -- Facts: PL_MONTHLY (CLN_PIG_HOTELS_FIN_PL_MONTHLY). Pacing never feeds
         -- the seeder (D-37). By line code (owner, build 21 M1, Q-03, Q-10):
         --   STATISTIC (C00001 / C00008 / C00010-050) -> Statistic, H2 = the line
@@ -2677,7 +2680,7 @@ begin
             fact as (
                 select source_lane, source_site_code, department, account_key, record_type
                      , asset_name, department_name, account_number, stat_account, account_desc
-                from DEV_G2M_AI.STAGING.STG_THE_PIG_PL_MONTHLY
+                from DEV_G2M_AI.STAGING.STG_PIG_HOTELS_PL_MONTHLY
             )
             -- ----------------------------------------------------------------
             -- extract: one row per five-part key, attributes by MIN()

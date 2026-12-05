@@ -1,0 +1,202 @@
+[
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_BUDGET_MONTHLY",
+        "METRIC": "ROWS",
+        "CLN": 115356.0,
+        "STG": 115356.0,
+        "XFRM": 115356.0,
+        "SEM": 115356.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_BUDGET_MONTHLY",
+        "METRIC": "TOTAL",
+        "CLN": 696956294.337076,
+        "STG": 696956294.337076,
+        "XFRM": 696956294.337076,
+        "SEM": 696956294.337076,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_FORECAST_VERSIONS",
+        "METRIC": "ROWS",
+        "CLN": 19440.0,
+        "STG": 19440.0,
+        "XFRM": 19440.0,
+        "SEM": 19440.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_FORECAST_VERSIONS",
+        "METRIC": "TOTAL",
+        "CLN": 327136734.141826,
+        "STG": 327136734.141826,
+        "XFRM": 327136734.141826,
+        "SEM": 327136734.141826,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_PL_MONTHLY",
+        "METRIC": "ROWS",
+        "CLN": 200824.0,
+        "STG": 200824.0,
+        "XFRM": 200824.0,
+        "SEM": 200824.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_FIN_PL_MONTHLY",
+        "METRIC": "TOTAL",
+        "CLN": 974647479.54,
+        "STG": 974647479.54,
+        "XFRM": 974647479.54,
+        "SEM": 974647479.54,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_MEMBERSHIP_MONTHLY",
+        "METRIC": "AMT",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": 0.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_MEMBERSHIP_MONTHLY",
+        "METRIC": "ROWS",
+        "CLN": 9936.0,
+        "STG": 9936.0,
+        "XFRM": 9936.0,
+        "SEM": 9936.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_MEMBERSHIP_MONTHLY",
+        "METRIC": "STAT",
+        "CLN": 670453.6,
+        "STG": 670453.6,
+        "XFRM": 670453.6,
+        "SEM": 670453.6,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_ROUNDS_DAILY",
+        "METRIC": "AMT",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": 0.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_ROUNDS_DAILY",
+        "METRIC": "ROWS",
+        "CLN": 91647.0,
+        "STG": 91647.0,
+        "XFRM": 91647.0,
+        "SEM": 91647.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_OPS_ROUNDS_DAILY",
+        "METRIC": "STAT",
+        "CLN": 7277228.04,
+        "STG": 7277228.04,
+        "XFRM": 7277228.04,
+        "SEM": 7277228.04,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_ACCOUNTS",
+        "METRIC": "ROWS",
+        "CLN": 24089.0,
+        "STG": 24089.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_ACCOUNT_MAPPING",
+        "METRIC": "ROWS",
+        "CLN": 50940.0,
+        "STG": 50940.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_CHART_OF_ACCOUNTS",
+        "METRIC": "ROWS",
+        "CLN": 623.0,
+        "STG": 623.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_DEPARTMENTS",
+        "METRIC": "ROWS",
+        "CLN": 11.0,
+        "STG": 11.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_PROPERTIES",
+        "METRIC": "ROWS",
+        "CLN": 50.0,
+        "STG": 50.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_PROPERTY_STATUS",
+        "METRIC": "ROWS",
+        "CLN": 51.0,
+        "STG": 51.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "CLN_HERITAGE_GOLF_REF_PROPERTY_WORKSHEETS",
+        "METRIC": "ROWS",
+        "CLN": 45.0,
+        "STG": 45.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "HERITAGE_GOLF",
+        "SOURCE_TABLE": "TOTAL",
+        "METRIC": "FAILURES",
+        "CLN": 0.0,
+        "STG": null,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    }
+]

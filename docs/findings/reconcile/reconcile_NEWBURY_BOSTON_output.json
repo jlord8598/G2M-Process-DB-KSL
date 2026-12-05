@@ -1,0 +1,442 @@
+[
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | ACTUAL_AMOUNT",
+        "METRIC": "AMT",
+        "CLN": 155301242.33,
+        "STG": 155301242.33,
+        "XFRM": 155301242.33,
+        "SEM": 155301242.33,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | ACTUAL_AMOUNT",
+        "METRIC": "ROWS",
+        "CLN": 16500.0,
+        "STG": 16500.0,
+        "XFRM": 16500.0,
+        "SEM": 16500.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | ACTUAL_AMOUNT",
+        "METRIC": "STAT",
+        "CLN": 13055440.67,
+        "STG": 13055440.67,
+        "XFRM": 13055440.67,
+        "SEM": 13055440.67,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | BUDGET_AMOUNT",
+        "METRIC": "AMT",
+        "CLN": 200049031.186114,
+        "STG": 200049031.186114,
+        "XFRM": 200049031.186114,
+        "SEM": 200049031.186114,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | BUDGET_AMOUNT",
+        "METRIC": "ROWS",
+        "CLN": 16500.0,
+        "STG": 16500.0,
+        "XFRM": 16500.0,
+        "SEM": 16500.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | BUDGET_AMOUNT",
+        "METRIC": "STAT",
+        "CLN": 8409045.200337,
+        "STG": 8409045.200337,
+        "XFRM": 8409045.200337,
+        "SEM": 8409045.200337,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | FORECAST_AMOUNT",
+        "METRIC": "AMT",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": 0.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | FORECAST_AMOUNT",
+        "METRIC": "ROWS",
+        "CLN": 13597.0,
+        "STG": 13597.0,
+        "XFRM": 13597.0,
+        "SEM": 13597.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | FORECAST_AMOUNT",
+        "METRIC": "STAT",
+        "CLN": 0.0,
+        "STG": 0.0,
+        "XFRM": 0.0,
+        "SEM": 0.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast10",
+        "METRIC": "AMT",
+        "CLN": 20440906.71102,
+        "STG": 20440906.71102,
+        "XFRM": 20440906.71102,
+        "SEM": 20440906.71102,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast10",
+        "METRIC": "ROWS",
+        "CLN": 722.0,
+        "STG": 722.0,
+        "XFRM": 722.0,
+        "SEM": 722.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast10",
+        "METRIC": "STAT",
+        "CLN": 690452.839358,
+        "STG": 690452.839358,
+        "XFRM": 690452.839358,
+        "SEM": 690452.839358,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast11",
+        "METRIC": "AMT",
+        "CLN": 35771432.024227,
+        "STG": 35771432.024227,
+        "XFRM": 35771432.024227,
+        "SEM": 35771432.024227,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast11",
+        "METRIC": "ROWS",
+        "CLN": 1456.0,
+        "STG": 1456.0,
+        "XFRM": 1456.0,
+        "SEM": 1456.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast11",
+        "METRIC": "STAT",
+        "CLN": 1363258.810546,
+        "STG": 1363258.810546,
+        "XFRM": 1363258.810546,
+        "SEM": 1363258.810546,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast9",
+        "METRIC": "AMT",
+        "CLN": 17961041.942762,
+        "STG": 17961041.942762,
+        "XFRM": 17961041.942762,
+        "SEM": 17961041.942762,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast9",
+        "METRIC": "ROWS",
+        "CLN": 725.0,
+        "STG": 725.0,
+        "XFRM": 725.0,
+        "SEM": 725.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_FIN_PL_MONTHLY | Forecast9",
+        "METRIC": "STAT",
+        "CLN": 629526.412881,
+        "STG": 629526.412881,
+        "XFRM": 629526.412881,
+        "SEM": 629526.412881,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_EVENTS_OOO",
+        "METRIC": "ROWS",
+        "CLN": 560.0,
+        "STG": 560.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_RATE_SHOPS",
+        "METRIC": "RATE_VALUE",
+        "CLN": 54677057.4799,
+        "STG": 54677057.4799,
+        "XFRM": 54677057.4799,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_RATE_SHOPS",
+        "METRIC": "ROWS",
+        "CLN": 67712.0,
+        "STG": 67712.0,
+        "XFRM": 67712.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_RATE_SHOPS",
+        "METRIC": "SOURCE_ROW_NUMBER",
+        "CLN": 160586688.0,
+        "STG": 160586688.0,
+        "XFRM": 160586688.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | ACTUAL_AMOUNT",
+        "METRIC": "AMT",
+        "CLN": 214139662.49,
+        "STG": 214139662.49,
+        "XFRM": 214139662.49,
+        "SEM": 214139662.49,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | ACTUAL_AMOUNT",
+        "METRIC": "ROWS",
+        "CLN": 5724.0,
+        "STG": 5724.0,
+        "XFRM": 5724.0,
+        "SEM": 5724.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | ACTUAL_AMOUNT",
+        "METRIC": "STAT",
+        "CLN": 345016.0,
+        "STG": 345016.0,
+        "XFRM": 345016.0,
+        "SEM": 345016.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | BUDGET_AMOUNT",
+        "METRIC": "AMT",
+        "CLN": 96620942.7447,
+        "STG": 96620942.7447,
+        "XFRM": 96620942.7447,
+        "SEM": 96620942.7447,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | BUDGET_AMOUNT",
+        "METRIC": "ROWS",
+        "CLN": 1460.0,
+        "STG": 1460.0,
+        "XFRM": 1460.0,
+        "SEM": 1460.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | BUDGET_AMOUNT",
+        "METRIC": "STAT",
+        "CLN": 153878.0,
+        "STG": 153878.0,
+        "XFRM": 153878.0,
+        "SEM": 153878.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | FORECAST_AMOUNT REVENUE (pacing)",
+        "METRIC": "ROWS",
+        "CLN": 9490.0,
+        "STG": 9490.0,
+        "XFRM": 9490.0,
+        "SEM": 9490.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | FORECAST_AMOUNT REVENUE (pacing)",
+        "METRIC": "VALUE",
+        "CLN": 1280940504.1825,
+        "STG": 1280940504.1825,
+        "XFRM": 1280940504.1825,
+        "SEM": 1280940504.1825,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | FORECAST_AMOUNT ROOMS (pacing)",
+        "METRIC": "ROWS",
+        "CLN": 9490.0,
+        "STG": 9490.0,
+        "XFRM": 9490.0,
+        "SEM": 9490.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_OPS_STATS_DAILY | FORECAST_AMOUNT ROOMS (pacing)",
+        "METRIC": "VALUE",
+        "CLN": 1923218.0,
+        "STG": 1923218.0,
+        "XFRM": 1923218.0,
+        "SEM": 1923218.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY",
+        "METRIC": "AVAILABLE_ROOMS",
+        "CLN": 90807574.0,
+        "STG": 90807574.0,
+        "XFRM": 90807574.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY",
+        "METRIC": "REVENUE",
+        "CLN": 3400928192.6443,
+        "STG": 3400928192.6443,
+        "XFRM": 3400928192.6443,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY",
+        "METRIC": "ROOMS",
+        "CLN": 5578448.0,
+        "STG": 5578448.0,
+        "XFRM": 5578448.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY",
+        "METRIC": "ROWS",
+        "CLN": 317509.0,
+        "STG": 317509.0,
+        "XFRM": 317509.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_1DAY",
+        "METRIC": "SOURCE_ROW_NUMBER",
+        "CLN": 3739920347.0,
+        "STG": 3739920347.0,
+        "XFRM": 3739920347.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY",
+        "METRIC": "AVAILABLE_ROOMS",
+        "CLN": 37189152.0,
+        "STG": 37189152.0,
+        "XFRM": 37189152.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY",
+        "METRIC": "REVENUE",
+        "CLN": 1394097664.6963,
+        "STG": 1394097664.6963,
+        "XFRM": 1394097664.6963,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY",
+        "METRIC": "ROOMS",
+        "CLN": 2290290.0,
+        "STG": 2290290.0,
+        "XFRM": 2290290.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY",
+        "METRIC": "ROWS",
+        "CLN": 130032.0,
+        "STG": 130032.0,
+        "XFRM": 130032.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_PACE_OTB_DAILY_PICKUP_3DAY",
+        "METRIC": "SOURCE_ROW_NUMBER",
+        "CLN": 1651189476.0,
+        "STG": 1651189476.0,
+        "XFRM": 1651189476.0,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "CLN_NEWBURY_BOSTON_REF_ACCOUNTS",
+        "METRIC": "ROWS",
+        "CLN": 782.0,
+        "STG": 782.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "NEWBURY_BOSTON",
+        "SOURCE_TABLE": "TOTAL",
+        "METRIC": "FAILURES",
+        "CLN": 0.0,
+        "STG": null,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    }
+]

@@ -1,0 +1,242 @@
+[
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FCAST_ACT_FORECAST",
+        "METRIC": "ROWS",
+        "CLN": 1616.0,
+        "STG": 1616.0,
+        "XFRM": 1616.0,
+        "SEM": 1616.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FCAST_ACT_FORECAST",
+        "METRIC": "TOTAL",
+        "CLN": 229866775.350146,
+        "STG": 229866775.350146,
+        "XFRM": 229866775.350146,
+        "SEM": 229866775.350146,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FCAST_BY_PERIOD",
+        "METRIC": "ROWS",
+        "CLN": 1522.0,
+        "STG": 1522.0,
+        "XFRM": 1522.0,
+        "SEM": 1522.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FCAST_BY_PERIOD",
+        "METRIC": "TOTAL",
+        "CLN": 178760267.792341,
+        "STG": 178760267.792341,
+        "XFRM": 178760267.792341,
+        "SEM": 178760267.792341,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FIN_CAPEX",
+        "METRIC": "ROWS",
+        "CLN": 200.0,
+        "STG": 200.0,
+        "XFRM": 200.0,
+        "SEM": 200.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FIN_CAPEX",
+        "METRIC": "TOTAL",
+        "CLN": 2025398.39,
+        "STG": 2025398.39,
+        "XFRM": 2025398.39,
+        "SEM": 2025398.39,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FIN_PL_DEPARTMENT",
+        "METRIC": "ROWS",
+        "CLN": 17312.0,
+        "STG": 17312.0,
+        "XFRM": 17312.0,
+        "SEM": 17312.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_FIN_PL_DEPARTMENT",
+        "METRIC": "TOTAL",
+        "CLN": 1510691856.04194,
+        "STG": 1510691856.04194,
+        "XFRM": 1510691856.04194,
+        "SEM": 1510691856.04194,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_OPS_LABOR_FTE",
+        "METRIC": "ROWS",
+        "CLN": 4176.0,
+        "STG": 4176.0,
+        "XFRM": 4176.0,
+        "SEM": 4176.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_OPS_LABOR_FTE",
+        "METRIC": "TOTAL",
+        "CLN": 16112.69,
+        "STG": 16112.69,
+        "XFRM": 16112.69,
+        "SEM": 16112.69,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_OPS_LABOR_HEADCOUNT",
+        "METRIC": "ROWS",
+        "CLN": 4320.0,
+        "STG": 4320.0,
+        "XFRM": 4320.0,
+        "SEM": 4320.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_OPS_LABOR_HEADCOUNT",
+        "METRIC": "TOTAL",
+        "CLN": 18558.0,
+        "STG": 18558.0,
+        "XFRM": 18558.0,
+        "SEM": 18558.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "OCCUPANCY",
+        "CLN": 1860.902285,
+        "STG": 1860.902285,
+        "XFRM": 1860.902285,
+        "SEM": 1860.902285,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "ROOMS_COMP_HOUSE",
+        "CLN": 12778.0,
+        "STG": 12778.0,
+        "XFRM": 12778.0,
+        "SEM": 12778.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "ROOMS_GROUP_DEDUCT",
+        "CLN": 207098.0,
+        "STG": 207098.0,
+        "XFRM": 207098.0,
+        "SEM": 207098.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "ROOMS_TOTAL",
+        "CLN": 495000.0,
+        "STG": 495000.0,
+        "XFRM": 495000.0,
+        "SEM": 495000.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "ROOMS_TRANSIENT",
+        "CLN": 276726.0,
+        "STG": 276726.0,
+        "XFRM": 276726.0,
+        "SEM": 276726.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_OTB_DAILY",
+        "METRIC": "ROWS",
+        "CLN": 3530.0,
+        "STG": 3530.0,
+        "XFRM": 3530.0,
+        "SEM": 3530.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_SEGMENT_MONTHLY",
+        "METRIC": "ADR",
+        "CLN": 1234118.085885,
+        "STG": 1234118.085885,
+        "XFRM": 1234118.085885,
+        "SEM": 1234118.085885,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_SEGMENT_MONTHLY",
+        "METRIC": "ROOM_NIGHTS",
+        "CLN": 1043414.0,
+        "STG": 1043414.0,
+        "XFRM": 1043414.0,
+        "SEM": 1043414.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_SEGMENT_MONTHLY",
+        "METRIC": "ROOM_REVENUE",
+        "CLN": 543121377.576677,
+        "STG": 543121377.576677,
+        "XFRM": 543121377.576677,
+        "SEM": 543121377.576677,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_PACE_SEGMENT_MONTHLY",
+        "METRIC": "ROWS",
+        "CLN": 6000.0,
+        "STG": 6000.0,
+        "XFRM": 6000.0,
+        "SEM": 6000.0,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "CLN_JW_VENICE_REF_ACCOUNTS",
+        "METRIC": "ROWS",
+        "CLN": 2427.0,
+        "STG": 2427.0,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    },
+    {
+        "LANE": "JW_MARRIOTT_VENICE",
+        "SOURCE_TABLE": "TOTAL",
+        "METRIC": "FAILURES",
+        "CLN": 0.0,
+        "STG": null,
+        "XFRM": null,
+        "SEM": null,
+        "STATUS": "PASS"
+    }
+]
