@@ -41,6 +41,13 @@ FOLDER_TO_SCHEMA = {
 
 SCHEMA_TO_FOLDER = {v: k for k, v in FOLDER_TO_SCHEMA.items()}
 
+# Files under sql/util/ deployed only in CLN.UTIL, not readable by the agent
+# role, so they have no DEV_G2M_AI.UTIL object to compare with. Verified by the
+# Owner with get_ddl: SPROC_PROMOTE.sql is byte-identical to the deployed body
+# (b11412f). Each listed file is reported as EXCLUDED on every run, never
+# silently; a listed file that is missing is a fault. Exact names only.
+CLN_UTIL_ONLY = ['SPROC_PROMOTE.sql']
+
 
 def extract_body(filepath):
     with open(filepath, 'r', encoding='utf-8') as f:
@@ -58,9 +65,14 @@ def md5_of(text):
     return hashlib.md5(text.encode('utf-8')).hexdigest()
 
 
+def is_excluded(folder_name, fname):
+    return folder_name == 'util' and fname in CLN_UTIL_ONLY
+
+
 def walk_sql(sql_dir):
     """Return dict of (schema, proc_name) -> (file_md5, file_path, folder_name)
-    and a boolean indicating whether any .sql files were found."""
+    and a boolean indicating whether any .sql files were found.
+    Files listed in CLN_UTIL_ONLY are left out; see excluded_files()."""
     files = {}
     found_any = False
     for folder_name, schema in sorted(FOLDER_TO_SCHEMA.items()):
@@ -71,6 +83,8 @@ def walk_sql(sql_dir):
             if not fname.upper().endswith('.SQL'):
                 continue
             found_any = True
+            if is_excluded(folder_name, fname):
+                continue
             fpath = os.path.join(folder_path, fname)
             proc_name = os.path.splitext(fname)[0].upper()
             body = extract_body(fpath)
@@ -79,6 +93,23 @@ def walk_sql(sql_dir):
             else:
                 files[(schema, proc_name)] = (md5_of(body), fpath, folder_name)
     return files, found_any
+
+
+def excluded_files(sql_dir):
+    """Return (messages, faults) for the CLN_UTIL_ONLY list."""
+    messages = []
+    faults = []
+    for fname in CLN_UTIL_ONLY:
+        fpath = os.path.join(sql_dir, 'util', fname)
+        if os.path.isfile(fpath):
+            messages.append(
+                'EXCLUDED: %s (CLN_UTIL_ONLY: deployed only in CLN.UTIL, '
+                'not readable by the agent role; Owner-verified with get_ddl)'
+                % fpath)
+        else:
+            faults.append(
+                'FAULT: %s is listed in CLN_UTIL_ONLY but not present' % fpath)
+    return messages, faults
 
 
 def parse_deployed(deployed_path):
@@ -111,6 +142,10 @@ def run_check(sql_dir, deployed_path):
         return EXIT_BROKEN, ['BROKEN: cannot read deployed CSV: %s' % e]
     except (UnicodeDecodeError, csv.Error) as e:
         return EXIT_BROKEN, ['BROKEN: malformed deployed CSV: %s' % e]
+
+    ex_messages, ex_faults = excluded_files(sql_dir)
+    messages.extend(ex_messages)
+    faults.extend(ex_faults)
 
     for (schema, proc_name), (file_md5, fpath, folder) in sorted(files.items()):
         if (schema, proc_name) in deployed:
@@ -155,7 +190,7 @@ def run_check(sql_dir, deployed_path):
 
 
 def self_test(sql_dir, deployed_path, probes_dir):
-    """Run all six fault scenarios. Returns (pass_count, fail_count, messages)."""
+    """Run all seven fault scenarios. Returns (pass_count, fail_count, messages)."""
     probe_file = None
     for fname in os.listdir(probes_dir):
         if fname.upper().endswith('.SQL'):
@@ -293,6 +328,31 @@ def self_test(sql_dir, deployed_path, probes_dir):
         else:
             failed += 1
             results.append('FAULT 6 (empty tree): FAIL - expected BROKEN(2), got %d' % code)
+
+        # -- fault 7: a stray file in util/ not on CLN_UTIL_ONLY -> EXIT_FAULT
+        #    with "stray"; the exclusion list covers listed names only, and each
+        #    listed file present is still reported as EXCLUDED
+        util_dir = os.path.join(sql_dir, 'util')
+        os.makedirs(util_dir, exist_ok=True)
+        target = os.path.join(util_dir, os.path.basename(probe_file))
+        shutil.copy2(probe_file, target)
+        injected_files.append(target)
+        code, msgs = run_check(sql_dir, deployed_path)
+        has_stray = any('stray' in m.lower() and probe_name in m for m in msgs)
+        listed_present = [f for f in CLN_UTIL_ONLY
+                          if os.path.isfile(os.path.join(util_dir, f))]
+        reported = all(any(m.startswith('EXCLUDED:') and f in m for m in msgs)
+                       for f in listed_present)
+        if code == EXIT_FAULT and has_stray and reported:
+            passed += 1
+            results.append('FAULT 7 (unlisted stray in util/): PASS')
+        else:
+            failed += 1
+            results.append(
+                'FAULT 7 (unlisted stray in util/): FAIL - code=%d, stray_found=%s, exclusions_reported=%s'
+                % (code, has_stray, reported))
+        os.remove(target)
+        injected_files.remove(target)
 
     finally:
         for f in injected_files:
