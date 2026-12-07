@@ -155,7 +155,8 @@ starts, move into `docs/completed-builds/<build-name>/`:
 every build, and parity checks all of it. **What else stays** is what no build
 changes: `scripts/parity_check.py`, `scripts/check_line_endings.py`,
 `scripts/probes/SPROC_PROBE_FAULT.sql` (the parity self-test's probe, never
-deployed), `.gitattributes`, these documents, and `docs/open-items.md` (items
+deployed), `scripts/MASTER_MERGE_D47.sql` (the owner-run D-47 merge, used at
+every promotion), `.gitattributes`, these documents, and `docs/open-items.md` (items
 raised by a build for the source owner or a later build; a build adds to it and
 never archives it). Each build writes its own
 lanes' MAINs and models and its own `run_build.sql`, and adds its branches to
@@ -166,7 +167,7 @@ no build is running, and it is the one operation that moves a `docs/findings/`
 memo — which `AGENTS.md` otherwise forbids touching. **M1 confirms it has
 happened before doing anything else:** `docs/findings/` should be empty,
 `docs/sources.md` a blank template, `scripts/` holding only `parity_check.py`,
-`check_line_endings.py` and `probes/SPROC_PROBE_FAULT.sql`, every lane found
+`check_line_endings.py`, `MASTER_MERGE_D47.sql` and `probes/SPROC_PROBE_FAULT.sql`, every lane found
 under `sql/` or as a `SOURCE_LANE` in `DEV_G2M_AI` recorded in
 `docs/completed-builds/`, and a parity check of `sql/` against `DEV_G2M_AI`
 clean. **If
